@@ -17,3 +17,14 @@ Scenario
 For a *product listing web app*, implement 2 use cases:
 1. list all products (GET)
 2. add product to list (POST)
+
+> we will have a model, service and controller class:  
+
+> service [ProductService](src/main/java/com/example/bsx/service/ProductService.java)  
+
+> we also have a [products.html](src/main/resources/templates/products.html)
+
+> ℹ note that, in this version:  
+> GET and POST method get their own annotations.  
+> `@GetMapping` and `@PostMapping`.  
+> [ProductController](src/main/java/com/example/bsx/controller/ProductController.java) is also modified so that the post method now uses model [Product](src/main/java/com/example/bsx/model/Product.java).
