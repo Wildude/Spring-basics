@@ -3,21 +3,18 @@
 
 ## U8: Implementing Web apps with Spring Boot and Spring MVC
 
-**8.1 Implementing web apps with dynamic view**  
-We use a **template engine**, which is a dependency that allows to easily send data from <u>controller</u> to <u>view</u> and display it in a specific way.  
-We use **Thymeleaf**, it's a group of simple HTML (Static) files.
-the following dependency starter needs to be added:
-```
-<!-- for thymeleaf template engine -->
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-thymeleaf</artifactId>
-</dependency>
-```
-
-1. Write an [HTML document](src/main/resources/templates/home.html)
-2. Write a [Controller](src/main/java/com/example/bsx/controller/HelloController.java) with an <u>action</u> for the webpage created.
-
-> ℹ note that, for this version:    
-> the html file is different as it uses thymeleaf template engine.
-> the controller class is also different as it now adds attribute to thymeleaf.
+**8.1.1 Getting data on the HTTP request**  
+In most cases, to send data through HTTP request you use one of the following ways:
+- **Request parameter**:  
+key-value(s) pair format  
+appended to the URI in a request query expression
+only for small data  
+also known as *query parameters*
+- **Request header**:  
+similar to request parameters as they are also sent through the HTTP header.   
+but don't appear in URI  
+still only for small data
+- **Path variable**:  
+sends data through request path itself  
+only for small data  
+should be used for mandatory data
