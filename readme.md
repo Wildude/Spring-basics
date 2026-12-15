@@ -18,3 +18,14 @@ still only for small data
 sends data through request path itself  
 only for small data  
 should be used for mandatory data
+
+**8.1.2 Using request parameters**  
+when data to be sent is not large (<= 2000 characters)  
+and for optional data  
+like searching and filtering use-cases
+> to get the value for request parameter, you annotate one or more parameters of the controller's action with `@RequestParam` (see [HelloController](src/main/java/com/example/bsx/controller/HelloController.java)).  
+> you then look up:   
+> "localhost:8080/home?color=<?>&name=<?>"  
+> "?" is a placeholder don't put it directly.  
+> the order of color and name doesn't matter as well.  
+> but remember that not providing these (only searching "/home") will bring an error as no controller is prepared for that path.
