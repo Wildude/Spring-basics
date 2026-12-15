@@ -13,8 +13,8 @@ public class HelloController {
     // thymeleaf template engine attributes
     @RequestMapping("/home")
     public String home(
-        @RequestParam String color,
-        @RequestParam String name,
+        @RequestParam (defaultValue = "red") String color,
+        @RequestParam (defaultValue = "Erika") String name,
         Model page) {
         page.addAttribute("username", name);
         page.addAttribute("color", color);
