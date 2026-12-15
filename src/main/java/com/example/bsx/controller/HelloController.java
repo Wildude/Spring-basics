@@ -3,20 +3,21 @@ package com.example.bsx.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 
 @Controller
 public class HelloController {
     
-    // when "/home" path is accessed
-    // home.html will be provided
-    // it associates the method/action, 
-    // (in this case "GET")
-    // to an HTTP request path
+    // uses a request parameter to send data to
+    // thymeleaf template engine attributes
     @RequestMapping("/home")
-    public String home(Model page) {
-        page.addAttribute("username", "katy");
-        page.addAttribute("color", "red");
+    public String home(
+        @RequestParam String color,
+        @RequestParam String name,
+        Model page) {
+        page.addAttribute("username", name);
+        page.addAttribute("color", color);
         return "home.html";
     }
     
