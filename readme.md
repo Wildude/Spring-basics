@@ -1,23 +1,23 @@
 # Spring Basics learning
 # P2: Implementation  
 
-## U7: Understanding Spring boot and Spring MVC
+## U8: Implementing Web apps with Spring Boot and Spring MVC
 
-**7.3 Implementing a web app with Spring MVC**    
-to add a webpage to the app:
-1. Write an [HTML document](src/main/resources/static/home.html)
-2. Write a [Controller](src/main/java/com/example/bsx/controller/HelloController.java) with an <u>action</u> for the webpage created.
-
-the following **dependency starter** tag is also added in the [pom.xml](pom.xml) file:
+**8.1 Implementing web apps with dynamic view**  
+We use a **template engine**, which is a dependency that allows to easily send data from <u>controller</u> to <u>view</u> and display it in a specific way.  
+We use **Thymeleaf**, it's a group of simple HTML (Static) files.
+the following dependency starter needs to be added:
 ```
-<!-- for Spring Web -->
+<!-- for thymeleaf template engine -->
 <dependency>
     <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-web</artifactId>
+    <artifactId>spring-boot-starter-thymeleaf</artifactId>
 </dependency>
 ```
 
-> ℹ note that, for this version:   
-> the classes are:  
-> [MainWeb](src/main/java/com/example/bsx/MainWeb.java) and [WebConfig](src/main/java/com/example/bsx/config/WebConfig.java)  
-> Notice that the main class is now a `@SpringBootApplication` and explicitly `@Import`s the config class.  
+1. Write an [HTML document](src/main/resources/templates/home.html)
+2. Write a [Controller](src/main/java/com/example/bsx/controller/HelloController.java) with an <u>action</u> for the webpage created.
+
+> ℹ note that, for this version:    
+> the html file is different as it uses thymeleaf template engine.
+> the controller class is also different as it now adds attribute to thymeleaf.
