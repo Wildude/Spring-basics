@@ -27,9 +27,11 @@ it asks for: _username_ and _password_
 username = "natalie" & password = "password"  
 we see "Logged in", otherwise "Login failed!"
 
-For now there's only a [controller](src/main/java/com/example/bsx/controller/LoginController.java) class, and no Request-scoped bean is used.
+Now we use a Request-scoped bean because:  
+1. credentials are sensitive, they shouldn't be stored in memory for longer than the login request.  
+2. more users might try loggin in simultaneously, we must ensure concurrency (thread-safe or no race condition).  
+> ℹ The [controller](src/main/java/com/example/bsx/controller/LoginController.java) uses [LoginProcessor](src/main/java/com/example/bsx/model/LoginProcessor.java) (a `@RequestScope`d bean class).
 
-The webpage also gives "Login failed!" for any credentials.
 
 > run the app and look up: "localhost:8080"
 
