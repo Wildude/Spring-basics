@@ -4,6 +4,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.context.annotation.RequestScope;
 
 import com.example.bsx.service.LoggedUserManagementService;
+import com.example.bsx.service.LoginCountService;
 
 @Component
 @RequestScope
@@ -15,8 +16,15 @@ public class LoginProcessor {
     // inject session-scoped bean
     private LoggedUserManagementService loggedUserManagementService;
 
-    public LoginProcessor(LoggedUserManagementService loggedUserManagementService) {
+    // autowire as final construct
+    // inject application-scoped bean
+    private LoginCountService loginCountService;
+
+    public LoginProcessor(LoggedUserManagementService loggedUserManagementService, 
+        LoginCountService loginCountService
+    ) {
         this.loggedUserManagementService=loggedUserManagementService;
+        this.loginCountService = loginCountService;
     }
     
     public boolean login() {
@@ -28,6 +36,7 @@ public class LoginProcessor {
             password.equals("password")
         ){
             loggedUserManagementService.setUsername(username);
+            loginCountService.increment();
             loggedIn = true;
         }
         return loggedIn;

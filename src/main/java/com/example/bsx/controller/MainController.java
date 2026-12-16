@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.bsx.service.LoggedUserManagementService;
+import com.example.bsx.service.LoginCountService;
 
 @Controller
 public class MainController {
@@ -13,8 +14,16 @@ public class MainController {
     // injects the session-scoped bean
     private LoggedUserManagementService loggedUserManagementService;
     
-    public MainController(LoggedUserManagementService loggedUserManagementService) {
+    // autowire as final construct
+    // inject application-scoped bean
+    private LoginCountService loginCountService;
+
+    public MainController(
+        LoggedUserManagementService loggedUserManagementService, 
+        LoginCountService loginCountService
+    ) {
         this.loggedUserManagementService = loggedUserManagementService;
+        this.loginCountService = loginCountService;
     }
     // called from main webpage
     // has logout option which will take to 
@@ -39,9 +48,12 @@ public class MainController {
         if(username == null) {
             return "redirect:/";
         }
-        // else add the username to thymeleaf attribute 
+        // else add the thymeleaf attributes
+        // (username and loginCount/number)
         // in the main webpage
+        Integer loginCount = loginCountService.getCount();
         model.addAttribute("username", username);
+        model.addAttribute("loginCount", loginCount);
         return "main.html";
     }
     
