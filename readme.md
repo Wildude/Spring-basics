@@ -9,30 +9,43 @@ the instance exists only for that HTTP request.
 Spring links the instance in the context with the client's session.  
 **application scope**: The instance is unique in the application's context, and it's available while it's running.
 
-**9.1 Using request scope**  
-A request-scoped bean is created for every HTTP request.   
-The app can use the instance only for
-the request that created it.  
-Any new HTTP request (from the same or other clients)
-creates and uses a different instance of the same class.  
+**9.2 Using session scope**  
+Once a client sends a request to the server, it reserves memory for the request for the whole duration of this session.  
+Spring creates an instance of such bean when the HTTP session is created for the client.  
+This instance is reused for the same client with an active HTTP session.  
+Such approach of storing data is useful to record current user activity on your website.
+
+
+> ⚠   
+> Don't keep too much data on such beans  
+> (for performance)  
+> for concurrent requests of the same client,  
+> race conditions can occur  
+> (might imply requests become inter-dependent)  
+> (fixed by using databases)
 
 > **Scenario**
-> implement a login functionality using a request-scoped bean to manage the user’s credentials for the login logic.
-
-> ⚠ This is for demonstration purposes only, as authentication and authorization is done by **Spring Security** in real-world projects.
-
-1. a [page](src/main/resources/templates/login.html) containing a login form is created.  
-it asks for: _username_ and _password_
-2. if we provide the right credentials:  
-username = "natalie" & password = "password"  
-we see "Logged in", otherwise "Login failed!"
-
-Now we use a Request-scoped bean because:  
-1. credentials are sensitive, they shouldn't be stored in memory for longer than the login request.  
-2. more users might try loggin in simultaneously, we must ensure concurrency (thread-safe or no race condition).  
-> ℹ The [controller](src/main/java/com/example/bsx/controller/LoginController.java) uses [LoginProcessor](src/main/java/com/example/bsx/model/LoginProcessor.java) (a `@RequestScope`d bean class).
+Let’s change the application we implemented in [section 9.1]() to:  
+-- display a [page](src/main/resources/templates/main.html) (`main.html`) that
+only logged-in users can access.   
+-- Once a user logs in from this [page](src/main/resources/templates/login.html) (`login.html`), the app redirects them to this page, which displays a welcome message containing the logged-in username and offers the user the option to log out by clicking a link.
 
 
-> run the app and look up: "localhost:8080"
+
+
+> steps:
+1. Create a [session-scoped bean](src/main/java/com/example/bsx/service/LoggedUserManagementService.java) to keep the logged-in user’s details.
+2. Create the [(main) page](src/main/resources/templates/main.html) a user can only access after login.
+3. Make sure a user cannot access the page created at point 1 without [logging in](src/main/resources/templates/login.html) first.
+4. Redirect the user from [login (page)](src/main/resources/templates/login.html) to the [main page](src/main/resources/templates/main.html) after successful authentication.
+
+> ℹ The [MainController](src/main/java/com/example/bsx/controller/MainController.java) uses [LoggedUserManagementService](src/main/java/com/example/bsx/service/LoggedUserManagementService.java) (a `@SessionScope`d bean class).  
+> also view changes made to:   
+> [LoginController](src/main/java/com/example/bsx/controller/LoginController.java), [LoginProcessor](src/main/java/com/example/bsx/model/LoginProcessor.java) and [WebConfig](src/main/java/com/example/bsx/config/WebConfig.java)
+
+> run the app and look up: "localhost:8080"  
+> login with the credentials:   
+> username = "natalie" and password = "password"  
+> you should be redirected to the main webpage
 
 
