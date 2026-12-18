@@ -9,7 +9,24 @@ It holds data as:
 - **Response body**: large data sent in response.
 - **Response status**: a short representation of the request's result.
 
-**10.3.1 Sending objects as a response body**  
-To send objects as a response, the controller's action is made to return that object (known as a **Data transfer object** (**DTO**)).  
+**10.3.2 Setting response status and headers**  
+Sometimes parts of data are sent through **headers**, and the **status** is an essential flag in HTTP response to signal the request's result.  
+By default, Spring sets common HTTP statuses:
+- **200 OK** if no exception was thrown on the server side while processing the
+request.
+- **404 Not Found** if the requested resource doesn’t exist.
+- **400 Bad Request** if a part of the request could not be matched with the way the
+server expected the data.
+- **500 Error on server** if an exception was thrown on the server side for any reason while processing the request.  
+Usually, for this kind of exception, the client can’t do anything, and it’s expected someone should solve the problem on the backend.
 
-> see model class, [Country](src/main/java/com/example/bsx/model/Country.java) and [CountryController](src/main/java/com/example/bsx/controller/CountryController.java).
+However, in some cases, requirements may demand a custom status.  
+`ResponseEntity` class (provided by Spring) can be used to customize HTTP response.  
+(response body, status and headers)
+
+> see changes made on [CountryController](src/main/java/com/example/bsx/controller/CountryController.java).
+
+> after running project, go on a terminal and run:  
+> ```curl -v localhost:8080/france```  
+> to see all the info about the HTTP response.  
+> (response body, headers and status)
