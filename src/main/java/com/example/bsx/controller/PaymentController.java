@@ -19,22 +19,11 @@ public class PaymentController {
     }
 
     @PostMapping ("/payment")
-    public ResponseEntity<?> makePayment() {
-        try {
-            PaymentDetails paymentDetails = paymentService.processPayment();
-            return ResponseEntity
-            .status(HttpStatus.ACCEPTED)
-            .body(paymentDetails);
-        }
-        // NotEnoughMoneyException caught
-        catch (RuntimeException exception) {
-
-            ErrorDetails errorDetails = new ErrorDetails();
-            errorDetails.setMessage("Not enough Money to make payment");
-            return ResponseEntity
-            .badRequest()
-            .body(errorDetails);
-        }
+    public ResponseEntity<PaymentDetails> makePayment() {
+        PaymentDetails paymentDetails = paymentService.processPayment();
+        return ResponseEntity
+        .status(HttpStatus.ACCEPTED)
+        .body(paymentDetails);
     }
     
 }
