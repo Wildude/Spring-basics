@@ -1,40 +1,26 @@
 # Spring Basics learning
 # P2: Implementation  
 
-## U9: Using the Spring web scopes 
-  
-**request scope**: Spring creates an instance of the bean class for every HTTP request.  
-the instance exists only for that HTTP request.  
-**session scope**: Spring creates an instance and keeps it in the server's memory for the full HTTP session.  
-Spring links the instance in the context with the client's session.  
-**application scope**: The instance is unique in the application's context, and it's available while it's running.
+## U10: Implementing REST services
+__REST__ (which stands for __representational state transfer__) is most encountered when implementing communication between two apps.  
+It offers access to functionality that the server exposes through __endpoints__ a client can call.  
+It's used to establish communication between:   
+- a client and a server (through a web app)
+- a mobile app and backend
+- two backend services
 
-**9.3 Using application scope**  
-All client requests share such bean.  
-can't have more instances of the same type.  
+**10.1 Using REST services to exchange data**  
+**REST endpoints** are a way to implement communication between 2 apps.  
+They are as simple as implementing a controller action mapped to an HTTP method and a path.  
+An app calls this controller action through HTTP.  
+Because it’s how an app exposes a service through a web protocol, we call this endpoint a **web service**.  
+The only difference is that for REST services the Spring MVC dispatcher servlet does not to look for a view (thus no View resolver).   
+The server sends back, in the
+HTTP response, directly what the controller’s action returns.  
 
-> ⚠ not recommended to use (use Databases instead)  
-> We will use such beans for learning purposes:  
-> example: let's implement login count  
-> (that doesn't decrease count for logouts)
-
-> **Scenario**
-Let’s change the application we implemented in [section 9.2]() to:  
--- display a login count on the [main page](src/main/resources/templates/main.html).
-
-> steps:
-1. Create a [Application-scoped bean](src/main/java/com/example/bsx/service/LoginCountService.java) to count logins.
-2. Inject [LoginProcessor](src/main/java/com/example/bsx/model/LoginProcessor.java) with this Application-scoped bean (along with [LoggedUserManagementService](src/main/java/com/example/bsx/service/LoggedUserManagementService.java)).   
-Run the method that increases login count from the bean.
-3. Inject [MainController](src/main/java/com/example/bsx/controller/MainController.java) the same way.  
-Run the method that gets login count from the bean to view it onto the [main page](src/main/resources/templates/main.html).  
-4. Modify the body of the [main page](src/main/resources/templates/main.html) to take the attributes from [MainController](src/main/java/com/example/bsx/controller/MainController.java)
-
-> run the app and look up: "localhost:8080"  
-> login with the credentials:   
-> username = "natalie" and password = "password"  
-> you should be redirected to the main webpage  
-> which now shows login count as well
-
-
+REST endpoint may bring some communication issues:
+- if the controller's action takes a long time to complete, the HTTP call to the endpoint might time out and break the communication.
+- Sending large data in one call (through HTTP request) might cause the call to timeout and break the communication.
+- Too many concurrent calls on an endpoint exposed by a backend component might put too much pressure on the app and cause it to fail.
+- The network (which supports the HTTP call) is never 100% reliable, a REST endpoint call might fail because of it. 
 
