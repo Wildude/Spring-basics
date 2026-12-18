@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 @ComponentScan (basePackages = 
     {
         "com.example.bsx.controller",
-        //"com.example.bsx.service"
+        "com.example.bsx.service"
     }
 )
 public class WebConfig {
