@@ -8,12 +8,14 @@ import org.springframework.context.annotation.Import;
 
 import com.example.bsx.config.WebConfig;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = "null")
 @Import (WebConfig.class)
 public class MainWeb {
     private static Logger logger = Logger.getLogger(Main.class.getName());
     public static void main(String[] args){
         logger.info(" Main method started: ");
-        SpringApplication.run(MainWeb.class, args);
+        SpringApplication app = new SpringApplication(MainWeb.class);
+        app.setAdditionalProfiles("PaymentService");
+        app.run(args);
     }
 }
