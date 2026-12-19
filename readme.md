@@ -1,31 +1,11 @@
 # Spring Basics learning
 # P2: Implementation  
 
-## U10: Implementing REST services
-**10.4 Using request body to get data from client**  
-In addition to __request parameters__ and __path variables__ (discussed in [P2-U8]()), __request bodies__ can be used to send larger data (50 - 100 characters) from client to server.  
-Use `@RequestBody` on the parameters of the controller's action.  
-By default, Spring assumes JSON and will try to decode the string into an instance of the parameter.  
-In the case Spring cannot decode the JSON-formatted string
-into that type, the app sends back a response with the status “400 Bad Request.”  
-For demo, we use previous example to:  
-1. Send [PaymentDetails](src/main/java/com/example/bsx/model/PaymentDetails.java) as `@ResponseBody` into [PaymentController](src/main/java/com/example/bsx/controller/PaymentController.java)'s `makePayment()` post action.
-2. Amount is printed both on server's console (Logged by `PaymentController`) and sent back as response body, back to the client.
-
-
-> see [PaymentController](src/main/java/com/example/bsx/controller/PaymentController.java)'s action   
-> (which should send a `ResponseEntity` of status "ACCEPTED" and body [PaymentDetails](src/main/java/com/example/bsx/model/PaymentDetails.java))  
-
-> after running project, go on a terminal and run:  
-> ```curl -XPOST -v localhost:8080/payment -d "{\"amount\":1000}" -H "Content-Type: application/json"```  
-> see that both the console and curl give you info.  
-curl info:
-```
-* upload completely sent off: 15 bytes
-< HTTP/1.1 202
-< Content-Type: application/json
-< Transfer-Encoding: chunked
-< Date: Fri, 18 Dec 2026 21:52:56 GMT
-<
-{"amount":1000.0}* Connection #0 to host localhost left intact
-```
+## U111: Consuming REST endpoints
+There are 3 ways to call REST endpoints from a Spring app:  
+1. __OpenFeign__ - a tool from **Spring Cloud** project (recommended).  
+It has simple syntax and makes calling endpoints straightforward.
+2. __RestTemplate__ - used since Spring 3, still used but not best for new apps.  
+⚠ It has been put in maintenance mode from Spring 5, and will eventually be deprecated.  
+ℹ Sometimes the time needed to replace RestTemplate with a newer solution might be too costly, so learning it is still a must for a Spring developer.
+3. __WebClient__ - a Spring feature presented as an alternative to RestTemplate. It uses a different programming approach named __reactive programming__.
