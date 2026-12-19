@@ -1,22 +1,45 @@
 package com.example.bsx.proxy;
 
-import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 
 import com.example.bsx.model.Payment;
 
-@FeignClient (
-    // name of the OpenFeignClient
-    name = "payments", 
-    // the url is inside application.properties file
-    url = "${name.service.url}"
-)
-public interface PaymentsProxy {
-    @PostMapping ("/payment")
-    Payment createPayment(
-        @RequestHeader String requestId,
-        @RequestBody Payment payment
-    );
+@Component
+public class PaymentsProxy {
+    // inject value from property-name variable
+    @Value ("${name.service.url}")
+    private String paymentServiceUrl;
+
+    private final RestTemplate rest;
+    
+    public PaymentsProxy(RestTemplate rest) {
+        this.rest = rest;
+    }
+
+    public Payment createPayment(
+        String requestId,
+        Payment payment
+    ){
+        String uri = paymentServiceUrl + "/payment";
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.add("requestId", requestId);
+
+        HttpEntity<Payment> httpEntity = new HttpEntity<>(payment, headers);
+
+        ResponseEntity<Payment> response =
+        rest.exchange(uri,
+            HttpMethod.POST,
+            httpEntity,
+            Payment.class
+        );
+
+        return response.getBody();
+    }
 }
