@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.bsx.model.Payment;
 import com.example.bsx.proxy.PaymentsProxy;
 
+import reactor.core.publisher.Mono;
+
 @RestController
 public class PaymentsController2 {
     private Logger logger = Logger.getLogger(PaymentsController2.class.getName());
@@ -20,7 +22,7 @@ public class PaymentsController2 {
         this.paymentsProxy = paymentsProxy;
     }
     @PostMapping ("/payment")
-    public Payment createPayment(
+    public Mono<Payment> createPayment(
         @RequestBody Payment payment
     ){
         String requestId = UUID.randomUUID().toString();
