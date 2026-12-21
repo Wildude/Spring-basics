@@ -4,7 +4,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.FilterType;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.reactive.function.client.WebClient;
 
 @Configuration
 @ComponentScan (
@@ -25,8 +25,10 @@ import org.springframework.web.client.RestTemplate;
 )
 public class WebConfig2 {
     @Bean
-    RestTemplate rest() {
-        return new RestTemplate();
+    public WebClient webclient(){
+        return WebClient
+        .builder()
+        .build();
     }
     
 }
