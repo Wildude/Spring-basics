@@ -14,8 +14,6 @@ public class MainWeb {
     private static Logger logger = Logger.getLogger(Main.class.getName());
     public static void main(String[] args){
         logger.info(" Main method started: ");
-        SpringApplication app = new SpringApplication(MainWeb.class);
-        app.setAdditionalProfiles("PaymentService");
-        app.run(args);
+        SpringApplication.run(MainWeb.class, args);
     }
 }
