@@ -8,13 +8,15 @@ import org.springframework.context.annotation.FilterType;
 @ComponentScan (
     basePackages =  
     {
-        "com.example.bsx.controller"
+        "com.example.bsx.controller",
+        "com.example.bsx.repository"
     },
     useDefaultFilters = false,
     includeFilters = @ComponentScan.Filter(
         type = FilterType.ASSIGNABLE_TYPE,
         classes = { 
-            com.example.bsx.controller.PaymentsController.class
+            com.example.bsx.controller.PurchaseController.class,
+            com.example.bsx.repository.PurchaseRepository.class
         }
     )
 )
