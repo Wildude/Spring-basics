@@ -2,13 +2,10 @@ package com.example.bsx.proxy;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestTemplate;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
-
+import org.springframework.web.reactive.function.client.WebClient;
 import com.example.bsx.model.Payment;
+
+import reactor.core.publisher.Mono;
 
 @Component
 public class PaymentsProxy {
@@ -16,30 +13,21 @@ public class PaymentsProxy {
     @Value ("${name.service.url}")
     private String paymentServiceUrl;
 
-    private final RestTemplate rest;
+    private final WebClient webClient;
     
-    public PaymentsProxy(RestTemplate rest) {
-        this.rest = rest;
+    public PaymentsProxy(WebClient webClient) {
+        this.webClient = webClient;
     }
 
-    public Payment createPayment(
+    public Mono<Payment> createPayment(
         String requestId,
         Payment payment
     ){
-        String uri = paymentServiceUrl + "/payment";
-
-        HttpHeaders headers = new HttpHeaders();
-        headers.add("requestId", requestId);
-
-        HttpEntity<Payment> httpEntity = new HttpEntity<>(payment, headers);
-
-        ResponseEntity<Payment> response =
-        rest.exchange(uri,
-            HttpMethod.POST,
-            httpEntity,
-            Payment.class
-        );
-
-        return response.getBody();
+        return webClient.post()
+        .uri(paymentServiceUrl + "/payment")
+        .header("requestId", requestId)
+        .body(Mono.just(payment), Payment.class)
+        .retrieve()
+        .bodyToMono(Payment.class);
     }
 }
