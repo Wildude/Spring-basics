@@ -31,7 +31,7 @@ public class LoginController {
         loginProcessor.setPassword(password);
         boolean loggedIn = loginProcessor.login();
         if (loggedIn){
-            return "redirect:/main";
+            model.addAttribute("message", "You are now Logged in!");
         }
         else {
             model.addAttribute("message", "Login failed!");
