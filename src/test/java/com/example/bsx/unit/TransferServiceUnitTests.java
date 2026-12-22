@@ -1,6 +1,6 @@
 package com.example.bsx.unit;
 
-import static org.mockito.Mockito.mock;
+//import static org.mockito.Mockito.mock;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verify;
 
@@ -9,14 +9,26 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.example.bsx.model.Account;
 import com.example.bsx.repository.AccountRepository;
 import com.example.bsx.service.TransferService;
 
+@ExtendWith(MockitoExtension.class)
 public class TransferServiceUnitTests {
+
+    // creates a mock object
+    @Mock
+    private AccountRepository accountRepository;
+
+    // injects the mock object
+    @InjectMocks
+    private TransferService transferService;
+
     @Test
     @DisplayName
     (
@@ -25,12 +37,7 @@ public class TransferServiceUnitTests {
         "if no exception occurs."
     )
     public void moneyTransferHappyFlow() {
-        // created a mock object
-        AccountRepository accountRepository = 
-        mock(AccountRepository.class);
-        // created class of the method to
-        TransferService transferService = 
-        new TransferService(accountRepository);
+        //
         // 1. Assumption step
         //
         // defined input (sender)
