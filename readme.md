@@ -23,49 +23,119 @@ They eliminate all the dependencies of the capability they test, covering only a
 
 > They help identify problems in a specific component.
 
-**WRITING A TEST FOR EXCEPTION FLOW**  
-> In [previous example]() we wrote a test for **happy flow** of the method `transferMoney()`.
+**TESTING THE VALUE A METHOD RETURNS**  
+An often encountered case is needed to check the value a method returns.  
 
-We also need to test that the method executes in the desired way when it encounters an exception.
+> Let's use [LoginController](src/main/java/com/example/bsx/controller/LoginController.java)'s `loginPost()`:
 
-> Such a flow is called an __exception flow__.
+> You follow the same steps:
+1. Identify and control the dependencies (assumption):   
+We have two `@RequestParam`s: username and password.   
+We also have `Model` and [LoginProcessor](src/main/java/com/example/bsx/model/LoginProcessor.java) as dependencies (we need to control).
 
-In our example, an exception flow could happen if either the sender or the destination account details are not found for the given ID.
-
-So this test method will be similar to happy flow except:  
-- We first control the mock so that it returns an empty account when referred to by Id.   
-We can use either sender or receiver (assumption):
+> We mock `LoginProcessor` so that it returns true on `login()` attempt.
 
 ```java
-given(
-    accountRepository.
-    findById(2L)
-)
-.willReturn(Optional.empty());
+@ExtendWith(MockitoExtension.class)
+class LoginControllerUnitTests {
+
+    @Mock
+    private Model model;
+
+    @Mock
+    private LoginProcessor loginProcessor;
+
+    @InjectMocks
+    private LoginController loginController;
+
+    // test method here
+    @Test
+    public void 
+    loginPostLoginSucceedsTest() {
+        // test logic
+        //
+        // assumption step
+        //
+        // control LoginProcessor mock
+        given(loginProcessor.login())
+        .willReturn(true);
+        //
+        // Execution here
+    }
+}
 ```
-- We then use `assertThrows()` 
-(execution/validation):
-> If you want to check that the method throws an exception, you use `assertThrows()`.  
-> You specify the exception, and the tested method.  
-> `assertThrows()` method calls the tested method and validates that it throws the expected exception.
+2. Call the tested method (Execution):
+
 ```java
-assertThrows(
-    AccountNotFoundException.class,
-    () -> 
-    transferService.
-    transferMoney(1, 2, new BigDecimal(100))
+// in test logic
+// 
+// Execution here
+// 
+String result = 
+loginController.loginPost(
+    "username", "password", model
 );
+//
+// after execution
 ```
-- Now we check that no attempt to change either account's amount were made by the mock.  
-This means the `changeAmount()` method should not be called. (validation):  
+> Now is where we call `assertEquals()` to make sure the result returned by tested method execution is as expected:
+```java
+// after execution
+assertEquals("login.html", result);
+//
+// validation here
+//
+```
+3. Verify the tested method behaved as expected (Validation)  
 
-> This is done through the `never()` conditional:
+> We check if model's `addAttribute()` method is called with the right parameters:
+```java
+// validation here
+//
+verify(model)
+.addAttribute("message", 
+"You are now Logged in!");
+//
+// test ends
+```
+> We can do the same steps for when login fails:
 
 ```java
-verify(accountRepository, never())
-.changeAmount(anyLong(), any());
+@Test
+@DisplayName
+(
+    "Test what happens " +
+    "When login credentials are wrong"
+)
+public void loginPostLoginFailsTest() {
+    // 1. assumption
+    //
+    // mock loginProcessor.login()
+    // to return false
+    given(loginProcessor.login())
+    .willReturn(false);
+    //
+    // 2. execution
+    //
+    String result =
+    loginController.loginPost(
+        "username", "password", model
+    );
+    // 
+    // verify the return value of
+    // the tested method
+    assertEquals("login.html", result);
+    //
+    // 3. validation
+    //
+    // check if model.addAttribute()
+    // is called with the right parameters
+    verify(model)
+    .addAttribute("message", "Login failed!");
+    //
+    // test ends
+}
 ```
-
 > Our test method is now ready and can be run by your IDE.
 
 > If using vs-code, make sure you installed:  
@@ -76,16 +146,4 @@ vscjava.vscode-java-test
 
 > **NOTE**: In a real-world app, a good practice is using `@DisplayName` to describe the test scenario.
 
-```java
-@Test
-@DisplayName
-(
-    "Test what happens when " +
-    "the receiver account is not found"
-)
-public void 
-moneyTransferDestinationAccountNotFoundFlow() {
-    // test logic
-}
-```
-see test logic in [TransferMoneyUnitTests](src/test/java/com/example/bsx/unit/TransferServiceUnitTests.java) class.
+see test logic in [LoginControllerUnitTests](src/test/java/com/example/bsx/unit/LoginControllerUnitTests.java) class.
