@@ -2,32 +2,202 @@
 # P2: Implementation  
 
 ## U13: Using transactions in Spring apps
-**13.1 Transactions**  
-A **transaction** is a defined set of __mutable__ operations that either execute altogether or not at all.  
+**13.3 Using transactions**  
+We'll write an app that stores account details in a DB table.   
+Imagine the backend of an E-wallet app you implement.  
+We create the capability to transfer money from one account to the other.
 
-> This is referred to as **atomicity**.  
+> __Class design__:
+- Use a table in a DB to store [Account](src/main/java/com/example/bsx/model/Account.java) details (and money):  
+This [table](src/main/resources/schema.sql) has 3 fields:  
+    - id (primary key): self incrementing integer value.  
+    - name - account's owner.
+    - amount - the money they have.
+```sql
+CREATE TABLE IF NOT EXISTS account (
+id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+name varchar(50) NOT NULL,
+amount double NOT NULL
+);
+```
+- Implement a `@Repository` [class](src/main/java/com/example/bsx/repository/AccountRepository.java) to work with the data in this table:
+- Implement the business logic (money transfer use case) in a `@Service` [class](src/main/java/com/example/bsx/service/TransferService.java).
 
-Transactions are essential in apps because they ensure the data consistency if any step of the use case fails when the app already changed data. 
-> __commit__: the successful end of a transaction when the app stores all the changes made by the transaction's mutable operations.
+> We continue using Spring JDBC and H2 DB, so add their dependencies:
+```xml
+<!-- for JdbcTemplate -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-jdbc</artifactId>
+</dependency>
 
-> __rollback__: the transaction ends with rollback when the app restores the data to the way it looked at the beginning of the transaction to avoid data inconsistencies.
+<!-- for H2 (in memory DB) -->
+<dependency>
+    <groupId>com.h2database</groupId>
+    <artifactId>h2</artifactId>
+    <scope>runtime</scope>
+</dependency>
+```
+To implement the "transferMoney" use case, we need the following capabilities in the [repository](src/main/java/com/example/bsx/repository/AccountRepository.java) layer:
+1. Find account details using account_id.
+```java
+public Account findAccountById(long id) {
+    String sql = 
+    "SELECT * FROM account WHERE id = ?";
 
-> __Scenario__: a (simplified) transfer money functionality consisting of two steps:
+    return jdbc.queryForObject(sql, 
+    new AccountRowMapper(), id);
+}
+```
+2. Update amount for an account.
+```java
+public void changeAmount(long id, 
+BigDecimal amount) {
+    String sql = 
+    "UPDATE account SET amount = ? WHERE id = ?";
 
-1. Withdraw money from the source account.
-2. Deposit money into the destination account.
+    jdbc.update(sql, amount, id);
+}
+```
+> Remeber, to retrieve data from the database using a SELECT query, you need to provide a __RowMapper__ object.  
+> which tells JdbcTemplate how to map each row of the **ResultSet** to your specific [model](src/main/java/com/example/bsx/model/Account.java) object.
 
-**13.2 How transactions work in spring**  
-Spring transactions are intercepted as **aspects**.  
-We use `@Transactional` to mark a method as a transaction.  
-Spring autoconfigures the aspect and applies the transaction logic for the operations executed by that method.
+> In our case, we need to implement the [RowMapper](src/main/java/com/example/bsx/model/AccountRowMapper.java) object:
 
-![Spring transactional aspect](image-10.png)
+```java
+public class AccountRowMapper
+implements RowMapper<Account> {
+    @Override
+    public Account mapRow
+    (ResultSet resultSet, int i)
+    throws SQLException {
+        Account a = new Account();
+        a.setId(resultSet.getInt("id"));
+        a.setName(resultSet.getString("name"));
+        a.setAmount(resultSet.getBigDecimal("amount"));
+        return a;
+    }
+}
+```
+To test the app more easily, let's add the capability to get all account details from the DB (in [AccountRepository](src/main/java/com/example/bsx/repository/AccountRepository.java)):
+```java
+public List<Account> findAllAccounts() {
+    String sql = "SELECT * FROM account";
 
-By default, if the intercepted method throws any runtime exception, the aspect rolls back the transaction.   
-⚠ It’s not enough that some operation inside the `transferMoney()` method throws a runtime exception, the transactional method should throw the exception further so that the aspect knows it should rollback the changes.  
-If the method treats the exception in its logic and doesn’t throw the exception further, the aspect can’t know the exception occurred.  
+    return jdbc.query(sql, 
+    new AccountRowMapper());
+}
+```
+In the `@Service` class, we implement the logic for the “transfer money” use case.   
+[TransferService](src/main/java/com/example/bsx/service/TransferService.java) uses [AccountRepository](src/main/java/com/example/bsx/repository/AccountRepository.java) to manage the data in the account table. The logic the method implements is as follows:  
 
-![Self-treated exception](image-11.png)
+<a id="step1"></a>
+1. Get the source and destination account details to find out the amount in both
+accounts.
+<a id="step2"></a>
+2. Withdraw the transferred amount from the first account by setting a new value,
+which is the account minus the amount to be withdrawn.
+<a id="step3"></a>
+3. Deposit the transferred amount into the destination account by setting a new
+value, the current amount of the account plus the transferred amount.
 
-If the intercepted method didn’t throw a runtime exception, the transaction is committed.
+```java
+// This method is transactional:
+// so it's intercepted by an aspect 
+// defined by Spring
+@Transactional
+public void transferMoney(long idSender,
+long idReceiver,
+BigDecimal amount) {
+    // step1:
+    Account sender =
+    accountRepository.findAccountById(idSender);
+    Account receiver =
+    accountRepository.findAccountById(idReceiver);
+    // Step2:
+    BigDecimal senderNewAmount =
+    sender.getAmount().subtract(amount);
+    // Step3:
+    BigDecimal receiverNewAmount =
+    receiver.getAmount().add(amount);
+    // Steps 2 and 3:
+    accountRepository
+    .changeAmount(idSender, senderNewAmount);
+    accountRepository
+    .changeAmount(idReceiver, receiverNewAmount);
+}
+```
+> Note that: Only steps [2](#step2) and [3](#step3) need to be transactional.
+
+We also add the functionality to retrieve all accounts info:
+
+```java
+public List<Account> getAllAccounts() {
+    return accountRepository.
+    findAllAccounts();
+}
+```
+Now we define the `@Controller` class, [AccountController](src/main/java/com/example/bsx/controller/AccountController.java): 
+
+```java
+ // transferring money:
+@PostMapping ("/transfer")
+public void transferMoney(
+    @RequestBody TransferRequest request
+) {
+    transferService.transferMoney(
+        request.getSenderAccountId(),
+        request.getReceiverAccountId(),
+        request.getAmount()
+    );
+}
+// get all accounts:
+@GetMapping ("/accounts")
+public List<Account> getAllAccounts() {
+    return transferService.getAllAccounts();
+}
+```
+We use an object of type [TransferRequest](src/main/java/com/example/bsx/model/TransferRequest.java), as a parameter in `transferMoney()` controller action to have a clean way to consume the endpoint.   
+(without `@RequestHeader`s or `@RequestParam`s for the sender and receiver Ids)  
+`TransferRequest` simply models the HTTP request body.
+
+```java
+public class TransferRequest {
+    private long senderAccountId;
+    private long receiverAccountId;
+    private BigDecimal amount;
+    // getters and setters
+}
+```
+> Such objects that model the data transferred between two apps are known as **Data transfer objects (DTO)s**.
+
+Make sure you have some data in your table before running your app.  
+This [sql file](src/main/resources/data.sql) populates the table:  
+```sql
+INSERT INTO account VALUES 
+(DEFAULT, 'Helen Down' , 1000);
+INSERT INTO account VALUES 
+(DEFAULT, 'Peter Reed' , 1000);
+
+```
+
+![Transactional TransferService](image-12.png)
+
+> ℹ You can also use `@Transactional` on classes to mark all methods as transactions.  
+> __Double annotated__ methods override the class's configuration.
+
+> At this point, you may run the app and test the endpoints:  
+> To get all accounts:
+```cmd
+curl localhost:8080/accounts
+```
+> To send money (from account id=1 to id=2):  
+```cmd
+curl -XPOST localhost:8080/transfer \
+-H "content-type:application/json" \
+-d \
+"{
+    \"senderAccountId\": 1,     \"receiverAccountId\": 2, 
+    \"amount\": 300
+}"
+```
