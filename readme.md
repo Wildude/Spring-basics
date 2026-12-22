@@ -23,66 +23,49 @@ They eliminate all the dependencies of the capability they test, covering only a
 
 > They help identify problems in a specific component.
 
-**IMPLEMENTING A FIRST UNIT TEST**  
-> In [previous example]() we used a method named `mock()` to create a mock object.  
+**WRITING A TEST FOR EXCEPTION FLOW**  
+> In [previous example]() we wrote a test for **happy flow** of the method `transferMoney()`.
 
-> But there's a cleaner way to use mocks:
+We also need to test that the method executes in the desired way when it encounters an exception.
 
-- Use `@ExtendWith(MockitoExtension.class)` to enable mock annotations:
+> Such a flow is called an __exception flow__.
+
+In our example, an exception flow could happen if either the sender or the destination account details are not found for the given ID.
+
+So this test method will be similar to happy flow except:  
+- We first control the mock so that it returns an empty account when referred to by Id.   
+We can use either sender or receiver (assumption):
+
 ```java
-@ExtendWith(MockitoExtension.class)
-public class TransferServiceWithAnnotationsUnitTests {
-    // fields and methods
-}
+given(
+    accountRepository.
+    findById(2L)
+)
+.willReturn(Optional.empty());
 ```
-- Use `@Mock` to create a mock object:
+- We then use `assertThrows()` 
+(execution/validation):
+> If you want to check that the method throws an exception, you use `assertThrows()`.  
+> You specify the exception, and the tested method.  
+> `assertThrows()` method calls the tested method and validates that it throws the expected exception.
 ```java
-@Mock // field
-private AccountRepository accountRepository;
+assertThrows(
+    AccountNotFoundException.class,
+    () -> 
+    transferService.
+    transferMoney(1, 2, new BigDecimal(100))
+);
 ```
-- Use `@InjectMocks` to create the tested object and inject it into the class's annotated field:
+- Now we check that no attempt to change either account's amount were made by the mock.  
+This means the `changeAmount()` method should not be called. (validation):  
+
+> This is done through the `never()` conditional:
+
 ```java
-@InjectMocks // field
-private TransferService transferService;
+verify(accountRepository, never())
+.changeAmount(anyLong(), any());
 ```
-> With `@InjectMocks`, you create the object to test and instruct the framework to inject __all the mocks (created with `@Mock`)__ in its parameters.  
 
-- now the test method becomes:
-```java
-@Test
-public void moneyTransferHappyFlow() {
-
-    Account sender = new Account();
-    sender.setId(1);
-    sender.setAmount(new BigDecimal(1000));
-    
-    Account destination = new Account();
-    destination.setId(2);
-    destination.setAmount(new BigDecimal(1000));
-
-    given(
-        accountRepository
-        .findById(sender.getId())
-    )
-    .willReturn(Optional.of(sender));
-
-    given(
-        accountRepository
-        .findById(destination.getId())
-    )
-    .willReturn(Optional.of(destination));
-
-    transferService.transferMoney(1, 2, 
-    new BigDecimal(100));
-
-    verify(accountRepository)
-    .changeAmount(1, new BigDecimal(900));
-
-    verify(accountRepository)
-    .changeAmount(2, new BigDecimal(1100));
-    
-}
-```
 > Our test method is now ready and can be run by your IDE.
 
 > If using vs-code, make sure you installed:  
@@ -95,12 +78,13 @@ vscjava.vscode-java-test
 
 ```java
 @Test
-@DisplayName(
-    "Test the amount is transferred " +
-    "from one account to another " +
-    "if no exception occurs."
+@DisplayName
+(
+    "Test what happens when " +
+    "the receiver account is not found"
 )
-public void moneyTransferHappyFlow() {
+public void 
+moneyTransferDestinationAccountNotFoundFlow() {
     // test logic
 }
 ```
