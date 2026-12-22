@@ -3,42 +3,31 @@ package com.example.bsx.repository;
 import java.math.BigDecimal;
 import java.util.List;
 
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jdbc.repository.query.Modifying;
+import org.springframework.data.jdbc.repository.query.Query;
+import org.springframework.data.repository.CrudRepository;
 
 import com.example.bsx.model.Account;
-import com.example.bsx.model.AccountRowMapper;
 
-@Repository
-public class AccountRepository {
-    // auto-wire
-    private final JdbcTemplate jdbc;
-    public AccountRepository (JdbcTemplate jdbc) {
-        this.jdbc = jdbc;
-    }
+public interface AccountRepository 
+extends CrudRepository<Account, Long> {
     // finds account by Id
-    public Account findAccountById(long id) {
-        String sql = 
-        "SELECT * FROM account WHERE id = ?";
+    // auto-implemented by Spring Data as
+    // `findById`
+    //public Account findAccountById(long id);
+    @Query
+    ("SELECT * FROM account WHERE name = :name")
+    List<Account> 
+    findAccountsByName(String name);
 
-        return jdbc.queryForObject(sql, 
-        new AccountRowMapper(), id);
-    }
     // changes amount of an account by id
+    @Modifying
+    @Query
+    ("UPDATE account SET amount = :amount WHERE id = :id")
     public void changeAmount(long id, 
-    BigDecimal amount) {
-        String sql = 
-        "UPDATE account SET amount = ? WHERE id = ?";
-
-        jdbc.update(sql, amount, id);
-    }
-
+    BigDecimal amount);
     // gets all account details:
-    public List<Account> findAllAccounts() {
-        String sql = "SELECT * FROM account";
-        
-        return jdbc.query(sql, 
-        new AccountRowMapper());
-    }
-
+    // auto-implmeneted by Spring Data now
+    // as findAll() is inherited from CrudRepository
+    // public List<Account> findAllAccounts();
 }
