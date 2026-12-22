@@ -33,6 +33,10 @@ public class TransferService {
         .changeAmount(idSender, senderNewAmount);
         accountRepository
         .changeAmount(idReceiver, receiverNewAmount);
+        // simulate transaction failure
+        throw new RuntimeException
+        ("Oh no! Something went wrong!");
+
     }
     // get all accounts info:
     public List<Account> getAllAccounts() {
