@@ -1,10 +1,11 @@
 package com.example.bsx.controller;
 
-import java.util.List;
+//import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.bsx.model.Account;
@@ -31,7 +32,12 @@ public class AccountController {
     }
     // get all accounts:
     @GetMapping ("/accounts")
-    public List<Account> getAllAccounts() {
-        return transferService.getAllAccounts();
+    public Iterable<Account> getAllAccounts(
+        @RequestParam (required = false) String name
+    ) {
+        if(name == null)
+            return transferService.getAllAccounts();
+        else 
+            return transferService.findAccountsbyName(name);
     }
 }
