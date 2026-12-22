@@ -11,132 +11,114 @@ These tests are a way to focus on validating a small piece of logic by eliminati
 - _Spring integration tests to validate a method’s logic and its integration with specific capabilities the framework provides_.  
 These tests help you make sure your app’s capabilities still work when you upgrade dependencies.
 
-**15.2.1 Implementing unit tests**  
-__Unit tests__ are methods that call a certain __use case__ in __specific conditions__ to __validate behavior__.   
+**15.2.2 Implementing integration tests**  
+__Integration tests__ focus on how two or more components __interact__.  
 
-> It's purpose is to validate a single unit of logic’s behavior.
+> Writing integration tests helps us mitigate problems that could happen when components work correctly independently but don’t communicate correctly.
 
-The unit test method defines the conditions in which the use case executes and validates the behavior defined by the app’s requirements.  
-They eliminate all the dependencies of the capability they test, covering only a specific, isolated piece of logic.
+> We have a few possibilities:
 
-> Unit tests are valuable because when one fails, you know something is wrong with a particular piece of code.
+- Integration between two (or more) __objects of your app__.   
+This helps identify problems in how they collaborate if you change one of them.
 
-> They help identify problems in a specific component.
+- Integration of an __object of your app__ with some capability the __framework__ enhances it with.  
+This helps identify issues that can occur when you upgrade the framework to a new version.  
+The integration test helps you immediately identify if something changed in the framework and the capability the object relies on doesn’t work the same way.
 
-**TESTING THE VALUE A METHOD RETURNS**  
-An often encountered case is needed to check the value a method returns.  
+- Integration of the app with its __persistence layer__ (the database).  
+Testing how the repository works with the database ensures you quickly identify problems that might occur when upgrading or changing a dependency that helps your app work with persisted data (such as the JDBC driver).
 
-> Let's use [LoginController](src/main/java/com/example/bsx/controller/LoginController.java)'s `loginPost()`:
+You still follow the same steps of assumptions, execution and validation. Except this time, you don't necessarily mock all dependencies, you allow some to be real to test their communication with the tested method.
 
-> You follow the same steps:
-1. Identify and control the dependencies (assumption):   
-We have two `@RequestParam`s: username and password.   
-We also have `Model` and [LoginProcessor](src/main/java/com/example/bsx/model/LoginProcessor.java) as dependencies (we need to control).
+> __NOTE__: If you decide __not to mock__ the __repository__ in an integration test, you should use an in-memory database such as __H2 instead of the real database__.  
+> This will help you keep your tests independent of the infrastructure that runs the app.   
+> Using the real database could cause latencies in test executions and even make tests fail in case of infrastructure or networking problems.   
+> Since you test the application and not the infrastructure, you should avoid all this trouble by using a mock in-memory database.
 
-> We mock `LoginProcessor` so that it returns true on `login()` attempt.
+With a Spring app, you’ll generally use integration tests to verify that your app’s behavior correctly interacts with the capabilities Spring provides. 
+
+> We name such a test a “__Spring integration test__.”  
+> Unlike a unit test, an integration test enables Spring to create the beans and configure the context (just as it does when running the app).
+
+> steps:
+
+1. Use `@SpringBootTest` to mark the [test class](src/test/java/com/example/bsx/integration/TransferServiceSpringIntegrationTests.java) as a Spring integration test class.
 
 ```java
-@ExtendWith(MockitoExtension.class)
-class LoginControllerUnitTests {
-
-    @Mock
-    private Model model;
-
-    @Mock
-    private LoginProcessor loginProcessor;
-
-    @InjectMocks
-    private LoginController loginController;
-
-    // test method here
-    @Test
-    public void 
-    loginPostLoginSucceedsTest() {
-        // test logic
-        //
-        // assumption step
-        //
-        // control LoginProcessor mock
-        given(loginProcessor.login())
-        .willReturn(true);
-        //
-        // Execution here
-    }
+@SpringBootTest
+class TransferServiceSpringIntegrationTests {
+    // fields and methods
 }
 ```
-2. Call the tested method (Execution):
+
+2. Use `@MockBean` on the mock objects we expect spring to create and add to the context.  
+> __NOTE__: `@MockBean` is a Spring Boot annotation. If you have a plain Spring app you won’t be able to use `@MockBean`. However, you can still use the same approach by using `@ExtendWith(SpringExtension.class)` on the [test](src/test/java/com/example/bsx/integration/TransferServiceSpringIntegrationTests.java) class (beyond the scope of discussion).
 
 ```java
-// in test logic
-// 
-// Execution here
-// 
-String result = 
-loginController.loginPost(
-    "username", "password", model
-);
-//
-// after execution
+@MockBean // field
+private AccountRepository accountRepository;
 ```
-> Now is where we call `assertEquals()` to make sure the result returned by tested method execution is as expected:
-```java
-// after execution
-assertEquals("login.html", result);
-//
-// validation here
-//
-```
-3. Verify the tested method behaved as expected (Validation)  
 
-> We check if model's `addAttribute()` method is called with the right parameters:
+3. Use `@Autowired` to inject the `@MockBean`s into the tested object.
+
 ```java
-// validation here
-//
-verify(model)
-.addAttribute("message", 
-"You are now Logged in!");
-//
-// test ends
+@Autowired // field
+private TransferService transferService;
 ```
-> We can do the same steps for when login fails:
+
+4. Use the steps for testing to define the test method
 
 ```java
 @Test
 @DisplayName
 (
-    "Test what happens " +
-    "When login credentials are wrong"
+    "Test integration between " +
+    "TransferService and Spring"
 )
-public void loginPostLoginFailsTest() {
+void transferServiceTransferAmountTest() {
     // 1. assumption
     //
-    // mock loginProcessor.login()
-    // to return false
-    given(loginProcessor.login())
-    .willReturn(false);
-    //
+    // sender input
+    Account sender = new Account();
+    sender.setId(1);
+    sender.setAmount(new BigDecimal(1000));
+    // receiver input
+    Account receiver = new Account();
+    receiver.setId(2);
+    receiver.setAmount(new BigDecimal(1000));
+    // mock findById() to return sender
+    when(accountRepository.findById(1L))
+    .thenReturn(Optional.of(sender));
+    // mock findById() to return receiver
+    when(accountRepository.findById(2L))
+    .thenReturn(Optional.of(receiver));
+    // 
     // 2. execution
     //
-    String result =
-    loginController.loginPost(
-        "username", "password", model
-    );
-    // 
-    // verify the return value of
-    // the tested method
-    assertEquals("login.html", result);
+    transferService
+    .transferMoney(1, 2, new BigDecimal(100));
     //
     // 3. validation
     //
-    // check if model.addAttribute()
-    // is called with the right parameters
-    verify(model)
-    .addAttribute("message", "Login failed!");
+    // check changeAmount() for sender id
+    verify(accountRepository)
+    .changeAmount(1, new BigDecimal(900));
+    // check changeAmount() for receiver id
+    verify(accountRepository)
+    .changeAmount(2, new BigDecimal(1100));
     //
     // test ends
 }
 ```
+
 > Our test method is now ready and can be run by your IDE.
+
+> __Note__:   
+> replace `@MockBean` (old) with `@MockitoBean`.  
+> The test class is a Spring integration test class, so it requires to run spring.   
+> If it can't find a [main](src/main/java/com/example/bsx/MainWeb.java) method with proper [config](src/main/java/com/example/bsx/config/WebConfig.java) file (to create the tested object or mocks as beans), it will fail.   
+> So annotate the test class with:   
+> `@SpringBootTest (classes = MainWeb.class)`
 
 > If using vs-code, make sure you installed:  
 > Test Runner for Java extension   
@@ -146,4 +128,5 @@ vscjava.vscode-java-test
 
 > **NOTE**: In a real-world app, a good practice is using `@DisplayName` to describe the test scenario.
 
-see test logic in [LoginControllerUnitTests](src/test/java/com/example/bsx/unit/LoginControllerUnitTests.java) class.
+see test logic in [TransferServiceSpringIntegrationTests](src/test/java/com/example/bsx/integration/TransferServiceSpringIntegrationTests.java) class.
+
