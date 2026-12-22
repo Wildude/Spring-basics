@@ -1,7 +1,11 @@
 package com.example.bsx.unit;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 //import static org.mockito.Mockito.mock;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
 import java.math.BigDecimal;
@@ -14,6 +18,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.example.bsx.Exception.AccountNotFoundException;
 import com.example.bsx.model.Account;
 import com.example.bsx.repository.AccountRepository;
 import com.example.bsx.service.TransferService;
@@ -76,6 +81,41 @@ public class TransferServiceUnitTests {
         verify(accountRepository)
         .changeAmount(2, new BigDecimal(1100));
         // 
+        // test ended
+    }
+    @Test
+    @DisplayName
+    (
+        "Test what happens when " +
+        "the receiver account is not found"
+    )
+    public void moneyTransferDestinationAccountNotFoundFlow() {
+        //
+        // 1. Assumption
+        // only define sender input
+        Account sender = new Account();
+        sender.setId(1);
+        sender.setAmount(new BigDecimal(1000));
+        // control mock to return sender
+        given(accountRepository.findById(1L))
+        .willReturn(Optional.of(sender));
+        // control mock to return receiver (as empty)
+        given(accountRepository.findById(2L))
+        .willReturn(Optional.empty());
+        //
+        // 2. Execution/Validation
+        //
+        assertThrows(
+            AccountNotFoundException.class,
+            () ->
+            transferService
+            .transferMoney(1L, 2L, new BigDecimal(100))
+        );
+        //
+        // 3. Validation
+        verify(accountRepository, never())
+        .changeAmount(anyLong(), any());
+        //
         // test ended
     }
 }
