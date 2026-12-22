@@ -2,7 +2,10 @@ package com.example.bsx.model;
 
 import java.math.BigDecimal;
 
+import org.springframework.data.annotation.Id;
+
 public class Account {
+    @Id // marked as primary key for Spring Data
     private long id;
     private String name;
     private BigDecimal amount;
