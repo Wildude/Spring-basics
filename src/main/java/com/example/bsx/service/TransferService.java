@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.bsx.Exception.AccountNotFoundException;
 import com.example.bsx.model.Account;
 import com.example.bsx.repository.AccountRepository;
 
@@ -22,9 +23,11 @@ public class TransferService {
         BigDecimal amount
     ) {
         Account sender =
-        accountRepository.findAccountById(idSender);
+        accountRepository.findById(idSender)
+        .orElseThrow(() -> new AccountNotFoundException());
         Account receiver =
-        accountRepository.findAccountById(idReceiver);
+        accountRepository.findById(idReceiver)
+        .orElseThrow(() -> new AccountNotFoundException());
         BigDecimal senderNewAmount =
         sender.getAmount().subtract(amount);
         BigDecimal receiverNewAmount =
@@ -33,15 +36,17 @@ public class TransferService {
         .changeAmount(idSender, senderNewAmount);
         accountRepository
         .changeAmount(idReceiver, receiverNewAmount);
-        // simulate transaction failure
-        throw new RuntimeException
-        ("Oh no! Something went wrong!");
-
+    }
+    // find accounts by Name:
+    public List<Account> 
+    findAccountsbyName(String name) {
+        return accountRepository
+        .findAccountsByName(name);
     }
     // get all accounts info:
-    public List<Account> getAllAccounts() {
+    public Iterable<Account> getAllAccounts() {
         return accountRepository.
-        findAllAccounts();
+        findAll();
     }
     
 }
