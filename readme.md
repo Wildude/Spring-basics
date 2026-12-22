@@ -187,10 +187,13 @@ INSERT INTO account VALUES
 > __Double annotated__ methods override the class's configuration.
 
 > At this point, you may run the app and test the endpoints:  
+
+<a id="get-accounts"></a>
 > To get all accounts:
 ```cmd
 curl localhost:8080/accounts
 ```
+<a id="send-money"></a>
 > To send money (from account id=1 to id=2):  
 ```cmd
 curl -XPOST localhost:8080/transfer \
@@ -201,3 +204,16 @@ curl -XPOST localhost:8080/transfer \
     \"amount\": 300
 }"
 ```
+However, we haven't written logic to throw runtime exceptions yet, and thus couldn't know if spring intercepts the method and commits (or rollsback) the changes we made.  
+
+> To simulate transaction failure, add this line of code that throws a runtime exception at the end of the `transferMoney()` [service](src/main/java/com/example/bsx/service/TransferService.java) method:
+```java
+throw new RuntimeException
+("Oh no! Something went wrong!");
+```
+Now calling the endpoints:  
+- [get all accounts](#get-accounts): will give you the accounts successfully, but
+- [send money](#send-money): will give you an error 500 in the response sent to the client.
+You should find the exception in
+the app’s console (with stack trace).
+
