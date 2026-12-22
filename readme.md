@@ -6,40 +6,48 @@
 **Spring Data** is a Spring ecosystem project, that simplifies persistence layer development by providing implementations according to the persistence technology we use.  
 It's a high-level layer, that simplifies persistence implementation by unifying various persistence technologies under the same abstractions.
 
-![Spring Data](image-13.png)
-
-So far, we used JDBC, which directly connects to a relational DBMS through a driver manager. But JDBC isn’t the only approach you can use to connect to a relational database.   
-Another common way to implement data persistence is using an **ORM framework**, such as **Hibernate**.   
-And relational databases aren’t the only kind of persisting data technologies. An
-app might use one of the various **NoSQL technologies** out there to persist data.
-
-<a id="f14.2"></a>
-![No Spring Data](image-14.png)
-
-> [Figure 14.2](#f14.2) shows you some of Spring’s alternatives to persist data.   
-> Each alternative has its own way of implementing the app’s repositories. Sometimes, you even have more options to implement the app’s persistence layer for one technology (such as JDBC, where you can use JdbcTemplate or work directly with JDK). 
-
-Having so many ways to implement the app’s persistence capabilities adds complexity.  
-The diagram gets more complicated if we include ORM frameworks such as Hibernate.  
-Your app could use JDBC
-directly in various ways, but it could also rely on a framework implemented over JDBC.
-
-<a id="f14.3"></a>
-![Hibernate and JDBC](image-15.png)
-
-> [Figure 14.3](#f14.3) shows Hibernate’s place in the scene.   
-
 > Spring Data simplifies the implementation of the persistence layer by doing the
 following:
 - Providing a common set of abstractions (interfaces) for various persistence technologies.  
-This way, you use a similar approach for implementing the persistence for different technologies.
 - Allowing the user to implement the persistence operations using only the abstractions, for which Spring Data provides the implementations.  
-This way, you write less code, so you more quickly implement the app’s capabilities. With less written code, the app also becomes easier to understand and maintain.
-
 
 <a id="f14.4"></a>
 ![With Spring Data](image-16.png)
 
 > [Figure 14.4](#f14.4) shows Spring Data’s position in a Spring app.  
-> As you observe, Spring Data is a high-level layer over the various ways to implement the persistence.   
-> So, whichever is your choice to implement your app’s persistence, if you use Spring Data, you’ll write the persistence operations similarly.
+
+**14.2 How Spring Data works**  
+Spring Data project provides different modules for different technologies. These modules are independent on one another, and can be added to your project using different maven dependencies.  
+> Thus, there's no such thing as one Spring Data dependency. Instead you have these modules:  
+> __Spring Data JDBC__ - connect to the DBMS directly through JDBC (see [Figure 14.5](#f14.5)).   
+> __Spring Data Mongo__ - connect to a MongoDB database.  
+
+<a id="f14.5"></a>
+![Spring Data JDBC](image-17.png)
+
+The common set of interfaces you extend to define the app's persistence capabilites are:
+- **Repository**: Most abstract contract, If you extend it, your app recognizes the interface you write as a particular Spring Data repository.  
+You still can't perform predefined operations like adding new records, retrieving all records or getting record by primary key.  
+(This interface doesn't declare any method, it's a marker interface)
+- __CrudRepository__: Simplest Spring Data contract that also provides some persistence capabilities.   
+If you extend it, you get the simplest operations for creating, retrieving, updating, and deleting records.
+- __PagingAndSortingRepository__: Extends `CrudRepository` and adds operations related to sorting or retrieving records in chunks of a specific number (pages).
+
+![Spring Data interfaces](image-18.png)
+
+By implementing multiple contracts that extend each other instead of providing you one “fat” contract with all the operations, Spring Data gives your app the possibility to implement only the operations it needs. 
+
+> This approach is a known principle called **interface segregation**.
+
+![Interface segregation](image-19.png)
+
+Spring Data modules might provide specific contracts to the technology they represent.  
+For example: 
+- Using **Spring Data JPA**, you can also extend  the `JpaRepository` interface directly, which extends `PagingAndSortingRepository` with extra operations applicable only when using specific technologies like **Hibernate** that implement the __Jakarta Persistence API (JPA)__ specification.  
+- Using a **MongoDB** (NoSQL technology), Spring Data Mongo module provides `MongoRepository`.
+- and so on.
+
+![Specific persistence interfaces](image-20.png)
+
+
+
