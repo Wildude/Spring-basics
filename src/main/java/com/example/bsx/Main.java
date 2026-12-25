@@ -21,7 +21,6 @@ public class Main {
         comment.setAuthor("Laurentiu");
         comment.setText("Demo comment");
         CommentService.publishComment(comment);
-        CommentService.sendComment(comment);
         context.close();
     }
 }
