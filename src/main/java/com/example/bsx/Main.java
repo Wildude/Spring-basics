@@ -7,24 +7,22 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import com.example.bsx.config.ProjectConfig;
 
 import com.example.bsx.model.Parrot;
+import com.example.bsx.model.Person;
 
 public class Main {
     public static void main(String[] args){
         // creates an instance of spring context
         var context = new AnnotationConfigApplicationContext(ProjectConfig.class);
-        // now we used programmatical approach to add beans
-        // thus parrot bean is added using 
-        // registerBean() method of the context
-        Parrot x = new Parrot();
-        x.setName("keke");
+        
+        Person person = context.getBean(Person.class);
 
-        Supplier<Parrot> parrotSupplier = () -> x;
+        Parrot parrot = context.getBean(Parrot.class);
 
-        context.registerBean("parrot1", Parrot.class, parrotSupplier, bc -> bc.setPrimary(true));
+        System.out.println(" Person's name: " + person.getName());
 
-        Parrot p = context.getBean(Parrot.class);
+        System.out.println(" Parrot's name: " + parrot.getName());
 
-        System.out.println(" Parrot bean1: " + p.getName());
+        System.out.println(" Person's parrot: " + person.getParrot());
         
         context.close();
     }
