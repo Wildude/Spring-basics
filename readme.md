@@ -4,25 +4,30 @@
 
 **aspects** are a way in which spring intercepts method calls and possibly alters their execution.
 
-**6.2 Implementing aspects with Spring AOP**  
-Scenario: suppose an app has many use cases in it's service classes, and you are required to store the time-started and ended for each use case execution.  
-i.e logging such events.  
-you should use aspects to decouple actual business logic (use case execution), from logging. 
- 
-**6.2.2 Altering intercepted method's parameters and the returned value**  
-Using:  
-- `Object[] joinPoint.getArgs()` for parameters.
-- `String joinPoint.getSignature().getName()` for method name.
-- `Object joinPoint.proceed()` for return value.
+**6.2.3 Intercepting annotated methods**  
 
+> steps:  
+1. Define a custom annotation and make it runtime-accessible.
+```
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface ToLog {
+}
+```
+2. Use a different AspectJ point cut expression for the aspect method.
+```
+@Aspect
+public class LoggingAspect {
+    @Around("@annotation(ToLog)")
+    public Object log(ProceedingJoinPoint jp) {
+        // Omitted code
+    }
+}
+```
 see [CommentService](src/main/java/com/example/bsx/service/CommentService.java) and [main](src/main/java/com/example/bsx/Main.java) classes.  
 
-
-> ℹ note that, for this version:    
-> the [aspect class](src/main/java/com/example/bsx/aspect/LoggingAspect.java),`LoggingAspect`'s `log()` method alters:  
-> parameters and return value.  
-
-> the [`Comment`](src/main/java/com/example/bsx/model/Comment.java) class is modified to see the changes the aspect brings.
-
-
->>>>>>> 3ac3573 (Using aspects-2.1)
+> ℹ note that, for this version:   
+> the [aspect class](src/main/java/com/example/bsx/aspect/LoggingAspect.java),`LoggingAspect`'s `log()` method uses a different advice.  
+> the `@ToLog` custom annotation is defined in a [class](src/main/java/com/example/bsx/annotation/ToLog.java) in the `annotation` package.  
+> [CommentService](src/main/java/com/example/bsx/service/CommentService.java) class now has a `deleteComment()` method which is annotated by `ToLog` to be intercepted.  
+> [main](src/main/java/com/example/bsx/Main.java) class is also modified to view changes.
