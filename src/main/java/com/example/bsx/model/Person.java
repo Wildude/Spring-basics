@@ -10,10 +10,6 @@ public class Person {
 
     private Parrot parrot;
 
-    public Person(Parrot parrot){
-        this.parrot = parrot;
-    }
-
     public void setName(String name){
         this.name = name;
     }
@@ -22,7 +18,6 @@ public class Person {
         return this.name;
     }
 
-    @Autowired 
     public void setParrot(Parrot parrot) {
         this.parrot = parrot;
     }
