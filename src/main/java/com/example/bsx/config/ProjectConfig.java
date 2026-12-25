@@ -14,4 +14,12 @@ public class ProjectConfig {
         peter.setName("Peter");
         return peter;
     }    
+    @Bean 
+    String hello(){
+        return "Hello";
+    }
+    @Bean 
+    Integer ten() {
+        return 10;
+    }
 }
