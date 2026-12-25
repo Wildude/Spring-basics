@@ -24,5 +24,33 @@ you should use aspects to decouple actual business logic (use case execution), f
 **6.2.1 Implementing a simple aspect**  
 use a logging framework like `Log4j`, `Logback` or `Java logging API`.  
 in this case, we used `Java logging API` (JDK).  
-see [CommentService](src/main/java/com/example/bsx/service/CommentService.java) and [main](src/main/java/com/example/bsx/Main.java) classes.  
-see that right now no aspects are used.
+see [CommentService](src/main/java/com/example/bsx/service/CommentService.java) and [main](src/main/java/com/example/bsx/Main.java) classes. 
+ 
+> Steps to create aspect:
+1. Enable aspect mechanism in your spring app by using:  
+`@EnableAspectJAutoProxy` on your [config](src/main/java/com/example/bsx/config/ProjectConfig.java) class.
+2. Use `@Aspect` on a class and add it's bean.  
+You need to add the following tag in [pom.xml](pom.xml):  
+```
+<!-- for AOP -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-aspectj</artifactId>
+</dependency>
+```
+you also need the following line of code in the [aspect class](src/main/java/com/example/bsx/aspect/LoggingAspect.java):  
+```import org.aspectj.lang.annotation.Aspect;```   
+3. Define a method that will implement the aspect and tell spring when and which methods to intercept using an advice annotation.  
+advice annotation is in the following import statement (also includes `@Aspect`):   
+```import org.aspectj.lang.annotation.*;```  
+4. Implement aspect logic.  
+! Note that `@Aspect` is not a stereotype annotation. thus you need to create and add the bean yourself (either with @Bean or @stereo), which in this case we used @stereo.  
+(checkout the [config](src/main/java/com/example/bsx/config/ProjectConfig.java) class and the [aspect class](src/main/java/com/example/bsx/aspect/LoggingAspect.java))
+
+
+> ℹ note that, for this version:   
+> the [aspect class](src/main/java/com/example/bsx/aspect/LoggingAspect.java) is `LoggingAspect`.  
+> the [target object](src/main/java/com/example/bsx/service/CommentService.java) is `CommentService`.  
+> the [pointcut]() is `CommentService.publishComment()`.   
+> the [aspect logic]() is `LoggingAspect.log()`.   
+> the [advice]() is `@Around`.
