@@ -2,7 +2,7 @@ package com.example.bsx.model;
 
 //import org.springframework.stereotype.Component;
 
-import jakarta.annotation.PostConstruct;
+//import jakarta.annotation.PostConstruct;
 
 //@Component 
 public class Parrot {
@@ -12,7 +12,13 @@ public class Parrot {
     public void setName(String name){
         this.name = name;
     }
+
     public String getName() {
         return name;
+    }
+
+    @Override 
+    public String toString() {
+        return "Parrot: " + name;
     }
 }
