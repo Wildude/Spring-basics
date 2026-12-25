@@ -1,26 +1,25 @@
 # Spring Basics learning
 
-## U2: Spring context, defining beans
+## U3: Spring context, wiring beans
 
-### Summary
+In chapter 2, you learned to use the @Bean annotation to add beans in the Spring
+context. In this chapter, we start by implementing a relationship between two beans
+you’ll define in the configuration class by using the @Bean annotation. Here we discuss
+two ways you can establish the relationships among beans:  
+- Link the beans by directly calling the methods that create them (which we’ll
+call wiring).  
+- Enable Spring to provide us a value using a method parameter (which we’ll call
+auto-wiring).
 
-adding beans to the spring context using:  
-1. `@Bean` annotation  
-✅ full control of instance creation  
-✅ can add more instances of the same type  
-✅ any instance type can be added to the context  
-❌ introduces more code   
-❌ limited in the way you add beans
-2. Stereotype annotations  
-✅ write less code  
-❌ can't add more instances of the same type  
-❌ can only add instance types you own  
-❌ limited in the way you add beans
-3. Programmatic approach  
-✅ has custom way to add beans
-✅ can add more instances of the same type  
-🟨 nearly any instance type can be added to the context  
-❌ limited control of instance creation  
-❌ introduces more code
+*⚠ This is the basis of dependency injection in spring.*
+
+**Implementing relationships among beans defined in the configuration file**  
+> we use `Person` "owns" `Parrot` relationship to implement "wiring".  
+> both classes are added as a bean to the context  
+> (using @Bean annotation in the config class)  
+> ℹ note that in this version, we didn't actually wire anything.  
+> that's why [main](src/main/java/com/example/bsx/Main.java) gives us 'null' as "Person's parrot".
+
+
 
 
