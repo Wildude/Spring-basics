@@ -1,10 +1,8 @@
 package com.example.bsx;
 
-//import java.util.function.Supplier;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
-//import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-
-//import com.example.bsx.config.ProjectConfig;
+import com.example.bsx.config.ProjectConfig;
 
 
 import com.example.bsx.repository.*;
@@ -16,14 +14,15 @@ import com.example.bsx.model.Comment;
 
 public class Main {
     public static void main(String[] args){
-        var commentRepository = new DBCommentRepository();
-        var commentNotificationProxy = new EmailCommentNotificationProxy();
+        // create the spring context
+        var context = new AnnotationConfigApplicationContext(ProjectConfig.class);
 
-        var CommentService = new CommentService(commentRepository, commentNotificationProxy);
+        var CommentService = context.getBean(CommentService.class);
         Comment comment = new Comment();
         comment.setAuthor("Laurentiu");
         comment.setText("Demo comment");
 
         CommentService.publishComment(comment);
+        context.close();
     }
 }
