@@ -2,6 +2,8 @@ package com.example.bsx.model;
 
 import org.springframework.stereotype.Component;
 
+import jakarta.annotation.PostConstruct;
+
 @Component 
 public class Parrot {
 
@@ -14,4 +16,8 @@ public class Parrot {
         return name;
     }
     
+    @PostConstruct 
+    public void init(){
+        setName("lori");
+    }
 }
