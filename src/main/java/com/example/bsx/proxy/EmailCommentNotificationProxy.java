@@ -1,10 +1,12 @@
 package com.example.bsx.proxy;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import com.example.bsx.model.Comment;
 
 @Component 
+@Qualifier ("EMAIL")
 public class EmailCommentNotificationProxy 
 implements CommentNotificationProxy {
     @Override 
