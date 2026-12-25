@@ -1,0 +1,23 @@
+package com.example.bsx.service;
+
+import com.example.bsx.proxy.CommentNotificationProxy;
+import com.example.bsx.repository.CommentRepository;
+
+import com.example.bsx.model.Comment;
+
+public class CommentService {
+    private final CommentRepository commentRepository;
+    private final CommentNotificationProxy commentNotificationProxy;
+
+    public CommentService(
+        CommentRepository commentRepository,
+        CommentNotificationProxy commentNotificationProxy
+    ) {
+        this.commentRepository = commentRepository;
+        this.commentNotificationProxy = commentNotificationProxy;
+    }
+    public void publishComment(Comment comment){
+        commentRepository.storeComment(comment);
+        commentNotificationProxy.sendComment(comment);
+    }
+}
