@@ -2,29 +2,19 @@
 
 ## U4: Spring context, using abstractions
 
-**4.1.3 Implementing the requirement without using a framework**   
-In standard real-world applications:  
-- objects that implement use cases are called "**services**".
-- objects that work directly with a database are called "**repositories**".  
-(or sometimes "**data access objects (DAO)**")
-- objects that establish communication with something outside the app are called "**proxies**".
+**4.2 Using dependency injection with abstractions**   
+For our case, we use a [`CommentService`](src/main/java/com/example/bsx/service/CommentService.java) to `publishComment()` by __storing the comment__ in a repository and __notifying a proxy__ about it.  
 
-For our case, we use a `CommentService` to `publishComment()` by __storing the comment__ in a repository and __notifying a proxy__ about it.  
-here's how not to do it:
+responsibilities of [`CommentRepository`](src/main/java/com/example/bsx/repository/CommentRepository.java) and [`CommentNotificationProxy`](src/main/java/com/example/bsx/proxy/CommentNotificationProxy.java) need to be decoupled off of `CommentService` class.  
 
-![bad practice](image-3.png)
-
-responsibilities of `CommentRepository` and `CommentNotificationProxy` need to be decoupled off of `CommentService` class.  
-> what if we don't store in a database in the future?
-
-> what if we don't send via only email in the future?
-
-here's a better way to do it:
-
-![best practice](image-4.png)
-
-now `CommentService` can store comment via `DBCommentRepository` that implements `CommentRepository` interface and sends comment via `EmailCommentNotificationProxy` class, which implements `CommentNotificationProxy` interface.
+so `CommentService` can store comment via [`DBCommentRepository`](src/main/java/com/example/bsx/repository/DBCommentRepository.java) that implements `CommentRepository` interface and sends comment via [`EmailCommentNotificationProxy`](src/main/java/com/example/bsx/proxy/EmailCommentNotificationProxy.java) which implements `CommentNotificationProxy` interface.
+>>>>>>> a948de5 (Using interfaces-1.2)
 
 > ℹ note that, in this version:  
-> spring capabilities are not used.  
-> see [main](src/main/java/com/example/bsx/Main.java) class.
+> spring capabilities are used.  
+> see [main](src/main/java/com/example/bsx/Main.java) class.  
+> also [config](src/main/java/com/example/bsx/config/ProjectConfig.java) class now has multiple entries ('repository', 'service' and 'proxy') as basePackages to scan from.  
+> all instantiable classes are @Component annotated.  
+> `Comment` which is a model class, is not created as a bean.  
+> (because it doesn't have a dependency nor is one)  
+> putting `@Component` on interfaces is syntactically correct but meaningless since interfaces can't be initialized and thus can't be created and added to the spring context.
