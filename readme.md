@@ -13,11 +13,9 @@ with ordinal number as parameter.
 
 see [CommentService](src/main/java/com/example/bsx/service/CommentService.java) and [main](src/main/java/com/example/bsx/Main.java) classes.  
 
-> ℹ note that, for this version:   
-> the aspect classes are:  
+> the aspect classes are:     
 > [logging aspect class](src/main/java/com/example/bsx/aspect/LoggingAspect.java),`LoggingAspect` with `log()` aspect method.  
 > [security aspect class](src/main/java/com/example/bsx/aspect/SecurityAspect.java),`SecurityAspect` with `secure()` aspect method.  
-> both use `@ToLog` custom annotation on their advices.  
-> no custom execution order provided, thus order is random.  
-> [CommentService](src/main/java/com/example/bsx/service/CommentService.java) class is changed to make `publishComment()` the pointcut.   
-> [main](src/main/java/com/example/bsx/Main.java) class is changed as well.  
+> ℹ note that, for this version:     
+> custom execution order is provided:    
+> `LoggingAspect` first(1) and `SecurityAspect` second(2).  
