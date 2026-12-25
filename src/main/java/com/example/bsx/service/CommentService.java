@@ -3,8 +3,11 @@ package com.example.bsx.service;
 import com.example.bsx.proxy.CommentNotificationProxy;
 import com.example.bsx.repository.CommentRepository;
 
+import org.springframework.stereotype.Component;
+
 import com.example.bsx.model.Comment;
 
+@Component 
 public class CommentService {
     private final CommentRepository commentRepository;
     private final CommentNotificationProxy commentNotificationProxy;

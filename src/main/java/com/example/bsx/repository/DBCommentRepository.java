@@ -1,7 +1,10 @@
 package com.example.bsx.repository;
 
+import org.springframework.stereotype.Component;
+
 import com.example.bsx.model.Comment;
 
+@Component 
 public class DBCommentRepository 
 implements CommentRepository {
     @Override 
