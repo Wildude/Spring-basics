@@ -1,72 +1,29 @@
 # Spring Basics learning
 
-## U3: Spring context, wiring beans
+## U4: Spring context, using abstractions
 
-In chapter 2, you learned to use the @Bean annotation to add beans in the Spring
-context. In this chapter, we start by implementing a relationship between two beans
-you’ll define in the configuration class by using the @Bean annotation. Here we discuss
-two ways you can establish the relationships among beans:  
-- Link the beans by directly calling the methods that create them (which we’ll
-call wiring).  
-- Enable Spring to provide us a value using a method parameter (which we’ll call
-auto-wiring).
+**4.1 Using interfaces to define contracts**  
+In Java, the interface is an abstract structure you use to declare a specific responsibility.   
+An object implementing the interface has to define this responsibility. More objects implementing the same interface can define the responsibility declared by that interface in different ways.  
+We can say that the interface specifies the “**what needs to happen**,” while every
+object implementing the interface specifies the “**how it should happen**.”  
 
-*⚠ This is the basis of dependency injection in spring.*
+**4.1.1 Using interfaces for decoupling implementations**  
+the following is bad practice:
 
-**3.2 Using the @Autowired annotation to inject beans**  
-In this section, we discuss another approach used to create a link between beans in
-the Spring context.  
+![bad practice](image.png)
 
-when you can change the class for which you define the bean (when this class is not part of a dependency), Use the `@Autowired` annotation, to mark an object’s property where we want Spring to inject a value from the context.  
-We mark this intention directly in the class that defines the object that needs the
-dependency. 
+the `DeliveryDetailsPrinter` class should only be concerned with "what needs to happen" (sorting details), not "how".  
+`SorterByAddress` sorts by address only, if a different sort means (say by name) is required, the entire class of `DeliveryDetailsPrinter` needs to be re-written.  
 
-This approach makes it easier to see the relationship between the two objects than the wiring.  
-As you’ll see, there are three
-ways we can use the `@Autowired` annotation:
-- Injecting the value in the field of the class, which you usually find in examples
-and proofs of concept
-- Injecting the value through the constructor parameters of the class, approach
-that you’ll use most often in real-world scenarios
-- Injecting the value through the setter, which you’ll rarely use in production-ready code
+i.e:
 
-**3.4 Choosing from multiple beans in the Spring Context**  
+![rewrite changes](image-1.png)
 
-When Spring needs to inject a value into a
-parameter or class field but has multiple beans of the same type to choose from. 
+a better design is one that allows changing the sorting responsibility without affecting the class that uses it.
 
-Depending on your implementation, you have the following cases:
-1. The identifier of the parameter matches the name of one of the beans from the
-context (which, remember, is the same as the name of the method annotated
-with @Bean that returns its value).  
-In this case, Spring will choose the bean for
-which the name is the same as the parameter.
-2. The identifier of the parameter doesn’t match any of the bean names from the
-context. Then you have the following options:  
+i.e:
 
--- mark one of the beans as `@Primary`. In this case, Spring will select the primary bean
-for injection.  
+![best practice](image-2.png)  
 
--- You can explicitly select a specific bean using the `@Qualifier` annotation. 
-
--- If none of the beans is primary and you don’t use `@Qualifier`, the app will
-fail with an exception, complaining that the context contains more beans of
-the same type and Spring doesn’t know which one to choose.
-
-> ℹ note that, in this version:  
-> we still have the second case.  
-> i.e used both `@Primary` and `@Qualifier`
-
-> except this time:
-
-> we have the [config](src/main/java/com/example/bsx/config/ProjectConfig.java) class defining two beans for [`Parrot`](src/main/java/com/example/bsx/model/Parrot.java) class as `@Bean`.  
-> [`Person`](src/main/java/com/example/bsx/model/Person.java) class is `@Component` annotated.  
-> it also has a constructor that injects `parrot2` bean directly using `@Qualifier`.  
-
-
-> this is most reliable as it's:  
-✅ more readable (explicit).  
-
-> although it allows:   
-❌ boiler-plate code
-
+using interfaces, responsibilities are decoupled.
