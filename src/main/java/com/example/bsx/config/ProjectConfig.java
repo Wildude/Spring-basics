@@ -13,7 +13,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration 
 @ComponentScan (
     basePackages = {
-    "com.example.bsx.model", 
     "com.example.bsx.proxy", 
     "com.example.bsx.repository",
     "com.example.bsx.service" 
