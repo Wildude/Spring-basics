@@ -2,28 +2,29 @@
 
 ## U4: Spring context, using abstractions
 
-**4.1 Using interfaces to define contracts**  
-In Java, the interface is an abstract structure you use to declare a specific responsibility.   
-An object implementing the interface has to define this responsibility. More objects implementing the same interface can define the responsibility declared by that interface in different ways.  
-We can say that the interface specifies the “**what needs to happen**,” while every
-object implementing the interface specifies the “**how it should happen**.”  
+**4.1.3 Implementing the requirement without using a framework**   
+In standard real-world applications:  
+- objects that implement use cases are called "**services**".
+- objects that work directly with a database are called "**repositories**".  
+(or sometimes "**data access objects (DAO)**")
+- objects that establish communication with something outside the app are called "**proxies**".
 
-**4.1.1 Using interfaces for decoupling implementations**  
-the following is bad practice:
+For our case, we use a `CommentService` to `publishComment()` by __storing the comment__ in a repository and __notifying a proxy__ about it.  
+here's how not to do it:
 
-![bad practice](image.png)
+![bad practice](image-3.png)
 
-the `DeliveryDetailsPrinter` class should only be concerned with "what needs to happen" (sorting details), not "how".  
-`SorterByAddress` sorts by address only, if a different sort means (say by name) is required, the entire class of `DeliveryDetailsPrinter` needs to be re-written.  
+responsibilities of `CommentRepository` and `CommentNotificationProxy` need to be decoupled off of `CommentService` class.  
+> what if we don't store in a database in the future?
 
-i.e:
+> what if we don't send via only email in the future?
 
-![rewrite changes](image-1.png)
+here's a better way to do it:
 
-a better design is one that allows changing the sorting responsibility without affecting the class that uses it.
+![best practice](image-4.png)
 
-i.e:
+now `CommentService` can store comment via `DBCommentRepository` that implements `CommentRepository` interface and sends comment via `EmailCommentNotificationProxy` class, which implements `CommentNotificationProxy` interface.
 
-![best practice](image-2.png)  
-
-using interfaces, responsibilities are decoupled.
+> ℹ note that, in this version:  
+> spring capabilities are not used.  
+> see [main](src/main/java/com/example/bsx/Main.java) class.
