@@ -30,21 +30,17 @@ and proofs of concept
 that you’ll use most often in real-world scenarios
 - Injecting the value through the setter, which you’ll rarely use in production-ready code
 
-**3.2.1 Using @Autowired to inject the values through the class fields**  
-only used as examples, proof of concepts and for testing purposes.
+**3.2.2 Using @Autowired to inject the values through the constructor**  
+most often used in production code.
 
 > ℹ note that, in this version:  
-> both [`Person`](src/main/java/com/example/bsx/model/Person.java) and [`Parrot`](src/main/java/com/example/bsx/model/Parrot.java) are now `@Component` (stereotype) annotated.  
-> thus [config](src/main/java/com/example/bsx/config/ProjectConfig.java) class is empty.
-> they also have their private field 'name' initialized.  
-> this is so that spring can inject a meaningful value  
-> (instead of null due to empty config class).  
-> the private field `parrot` is `@Autowired` annotated (field annotation).  
+> [`Person`](src/main/java/com/example/bsx/model/Person.java) class has set [`Parrot`](src/main/java/com/example/bsx/model/Parrot.java) field as 'final'.  
+> this is cause constructor auto-wiring allows final fields.   
+> however, this form of auto-wiring is the default spring goes for (when you have only one constructor in the class).  
+> (which is why warnings like "unnecessary ...")  
 > running [main](src/main/java/com/example/bsx/Main.java) still shows "Koko"
 
-> this approach is undesired in production code because:
-❌ can't have final fields  
-can't compile cause final fields have to be initialized.  
-which defeats the purpose of dependency injection.  
-❌ more difficult to manage value at initialization  
-❌ unmaintainable and untestable
+> this approach is most desired because:  
+✅ can have final fields  
+✅ easy to manage value at initialization  
+✅ most maintainable and testable
