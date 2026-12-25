@@ -54,13 +54,15 @@ fail with an exception, complaining that the context contains more beans of
 the same type and Spring doesn’t know which one to choose.
 
 > ℹ note that, in this version:  
-> we have the second case.  
+> we still have the second case.  
 > i.e used both `@Primary` and `@Qualifier`
 
-> we have the [config](src/main/java/com/example/bsx/config/ProjectConfig.java) class defining two beans for both [`Parrot`](src/main/java/com/example/bsx/model/Parrot.java) and [`Person`](src/main/java/com/example/bsx/model/Person.java) classes beans as `@Bean`.  
-> `Parrot` 'Koko' is the default bean.  
-> `person` bean is injected with `Parrot` 'Miki'  
-> `person2` bean is injected with default `Parrot`.  
+> except this time:
+
+> we have the [config](src/main/java/com/example/bsx/config/ProjectConfig.java) class defining two beans for [`Parrot`](src/main/java/com/example/bsx/model/Parrot.java) class as `@Bean`.  
+> [`Person`](src/main/java/com/example/bsx/model/Person.java) class is `@Component` annotated.  
+> it also has a constructor that injects `parrot2` bean directly using `@Qualifier`.  
+
 
 > this is most reliable as it's:  
 ✅ more readable (explicit).  
