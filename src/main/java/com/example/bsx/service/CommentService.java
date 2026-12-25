@@ -3,6 +3,7 @@ package com.example.bsx.service;
 import com.example.bsx.proxy.CommentNotificationProxy;
 import com.example.bsx.repository.CommentRepository;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import com.example.bsx.model.Comment;
@@ -14,7 +15,7 @@ public class CommentService {
 
     public CommentService(
         CommentRepository commentRepository,
-        CommentNotificationProxy commentNotificationProxy
+        @Qualifier ("EMAIL") CommentNotificationProxy commentNotificationProxy
     ) {
         this.commentRepository = commentRepository;
         this.commentNotificationProxy = commentNotificationProxy;
