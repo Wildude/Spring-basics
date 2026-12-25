@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 //import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-@Component 
+//@Component 
 public class Person {
 
     private String name = "Ella";
