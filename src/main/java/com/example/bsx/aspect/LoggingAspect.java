@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.logging.Logger;
 
 import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
@@ -24,22 +25,22 @@ public class LoggingAspect {
     // "aspectj pointcut language"
 
     //
-    @Around ("@annotation(com.example.bsx.annotation.ToLog)")
-    public Object log(
-    // `ProceedingJoinPoint` represents
-    //  the intercepted method
-    ProceedingJoinPoint joinPoint) throws Throwable {
-        String methodName = joinPoint.getSignature().getName();
-        Object [] arguments = joinPoint.getArgs();
-        logger.info("Method " + methodName + 
-        " with parameters " + Arrays.asList(arguments) +
-        " will execute");
-        // ( this throws an exception )
-        // ( which should be handled )
-        // tells to delegate to the actual method
-        Object retvalue = joinPoint.proceed(); 
-        logger.info("Method executed and returned " + retvalue);
-        return retvalue;
+    @AfterReturning  (
+        value = "@annotation(com.example.bsx.annotation.ToLog)", 
+        returning = "returnedValue"
+    )
+    public void log(
+    // note that there's no 
+    // `ProceedingJoinPoint` because
+    // we already know when to call the pointcut
+    // (before aspect execution)
+    // instead we provide a parameter 
+    // with name that matches the value of
+    // `returning` parameter of the advice
+    // which gives the value returned
+    // (and is optional)
+    Object returnedValue) {
+        logger.info("Method executed and returned " + returnedValue);
     }
 
 }
