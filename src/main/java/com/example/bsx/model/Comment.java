@@ -19,5 +19,12 @@ public class Comment {
     public String getText() {
         return this.text;
     }
-
+    @Override
+    public String toString() {
+        return "Comment{" +
+                "text='" + text + '\'' +
+                ", author='" + author + '\'' +
+                '}';
+    }
+    
 }
