@@ -11,14 +11,16 @@ public class Main {
         // creates an instance of spring context
         var context = new AnnotationConfigApplicationContext(ProjectConfig.class);
 
-        Parrot p = context.getBean(Parrot.class);
-        String s = context.getBean(String.class);
-        Integer i = context.getBean(Integer.class);
+        Parrot p = context.getBean("parrot1", Parrot.class);
+        // second parrot bean (parrot2) is named "miki"
+        // using "parrot2" will cause an exception
+        Parrot p2 = context.getBean("miki", Parrot.class);
+        Parrot p3 = context.getBean("parrot3", Parrot.class);
 
-        System.out.println(" Parrot bean is " + p.getName());
-        System.out.println(" String bean is " + s);
-        System.out.println(" Integer bean is " + i);
-
+        System.out.println(" Parrot bean1: " + p.getName());
+        System.out.println(" Parrot bean2: " + p2.getName());
+        System.out.println(" Parrot bean3: " + p3.getName());
+        
         context.close();
     }
 }
