@@ -52,3 +52,19 @@ for injection.
 -- If none of the beans is primary and you don’t use `@Qualifier`, the app will
 fail with an exception, complaining that the context contains more beans of
 the same type and Spring doesn’t know which one to choose.
+
+> ℹ note that, in this version:  
+> we have the first case.  
+> i.e same named (as one of the beans) parameter used.
+
+> we have the [config](src/main/java/com/example/bsx/config/ProjectConfig.java) class define the beans as `@Bean`.  
+> also note that by same name, we refer to the bean name and not the function name.   
+> thus, a parrot bean named "miki" will be referred to as `Parrot miki` in the method arguments.  
+> (not `Parrot parrot2`)
+
+> however this is not very reliable as it's:  
+❌ less readable (less obvious).  
+❌ easily refactorable and thus can be buggy if not addressed.  
+> although it allows:   
+✅ writing less code
+
