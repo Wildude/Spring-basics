@@ -6,13 +6,11 @@ import org.springframework.stereotype.Component;
 @Component 
 public class Person {
 
-    private String name = "Ella";
+    private String name;
 
     private Parrot parrot;
 
-    public Person(Parrot parrot2){
-        this.parrot = parrot2;
-    }
+    
 
     public void setName(String name){
         this.name = name;
