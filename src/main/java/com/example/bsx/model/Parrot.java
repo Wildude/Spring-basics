@@ -1,10 +1,10 @@
 package com.example.bsx.model;
 
-import org.springframework.stereotype.Component;
+//import org.springframework.stereotype.Component;
 
 //import jakarta.annotation.PostConstruct;
 
-@Component 
+//@Component 
 public class Parrot {
 
     private String name = "Koko";
