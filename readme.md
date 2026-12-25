@@ -30,17 +30,14 @@ and proofs of concept
 that you’ll use most often in real-world scenarios
 - Injecting the value through the setter, which you’ll rarely use in production-ready code
 
-**3.2.2 Using @Autowired to inject the values through the constructor**  
-most often used in production code.
+**3.2.3 Using @Autowired to inject the values through setters**  
+rarely used in production code.
 
 > ℹ note that, in this version:  
-> [`Person`](src/main/java/com/example/bsx/model/Person.java) class has set [`Parrot`](src/main/java/com/example/bsx/model/Parrot.java) field as 'final'.  
-> this is cause constructor auto-wiring allows final fields.   
-> however, this form of auto-wiring is the default spring goes for (when you have only one constructor in the class).  
-> (which is why warnings like "unnecessary ...")  
+> [`Person`](src/main/java/com/example/bsx/model/Person.java) class has `setParrot()` annotated with `@Autowired`.  
 > running [main](src/main/java/com/example/bsx/Main.java) still shows "Koko"
 
-> this approach is most desired because:  
-✅ can have final fields  
-✅ easy to manage value at initialization  
-✅ most maintainable and testable
+> this approach is rarely used because:  
+❌ can't have final fields  
+❌ hard to read
+❌ untestable
