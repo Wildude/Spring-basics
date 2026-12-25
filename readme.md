@@ -54,13 +54,14 @@ fail with an exception, complaining that the context contains more beans of
 the same type and Spring doesn’t know which one to choose.
 
 > ℹ note that, in this version:  
-> we have the first case.  
+> we still have the first case.  
 > i.e same named (as one of the beans) parameter used.
 
-> we have the [config](src/main/java/com/example/bsx/config/ProjectConfig.java) class define the beans as `@Bean`.  
-> also note that by same name, we refer to the bean name and not the function name.   
-> thus, a parrot bean named "miki" will be referred to as `Parrot miki` in the method arguments.  
-> (not `Parrot parrot2`)
+> except this time:
+
+> we have the [config](src/main/java/com/example/bsx/config/ProjectConfig.java) class define only the `Parrot` beans as `@Bean`.  
+> `Person` bean is stereotypically annotated (`@Component`).   
+> also note that `Person`'s constructor parameter has the same name as `parrot2`, which is the bean name for 'miki'.   
 
 > however this is not very reliable as it's:  
 ❌ less readable (less obvious).  
