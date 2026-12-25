@@ -18,7 +18,11 @@ Using:
 see [CommentService](src/main/java/com/example/bsx/service/CommentService.java) and [main](src/main/java/com/example/bsx/Main.java) classes.  
 
 
-> ℹ note that, for this version:   
-> the [aspect class](src/main/java/com/example/bsx/aspect/LoggingAspect.java),`LoggingAspect`'s `log()` method includes:  
-> methodname, parameters and return value.  
-> the [main](src/main/java/com/example/bsx/Main.java) class now has a logger. 
+> ℹ note that, for this version:    
+> the [aspect class](src/main/java/com/example/bsx/aspect/LoggingAspect.java),`LoggingAspect`'s `log()` method alters:  
+> parameters and return value.  
+
+> the [`Comment`](src/main/java/com/example/bsx/model/Comment.java) class is modified to see the changes the aspect brings.
+
+
+>>>>>>> 3ac3573 (Using aspects-2.1)
