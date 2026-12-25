@@ -11,20 +11,12 @@ import com.example.bsx.model.Person;
 
 
 @Configuration 
-@ComponentScan (basePackages = "com.example.bsx.model")
+@ComponentScan (
+    basePackages = {
+    "com.example.bsx.proxy", 
+    "com.example.bsx.repository",
+    "com.example.bsx.service" 
+})
 public class ProjectConfig {
-    @Bean
-    @Primary 
-    public Parrot parrot1() {
-        Parrot p = new Parrot();
-        p.setName("Koko");
-        return p;
-    }
-    @Bean
-    public Parrot parrot2() {
-        Parrot p = new Parrot();
-        p.setName("Miki");
-        return p;
-    }
-    
+
 }
