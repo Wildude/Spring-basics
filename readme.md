@@ -17,8 +17,12 @@ auto-wiring).
 > we use `Person` "owns" `Parrot` relationship to implement "wiring".  
 > both classes are added as a bean to the context  
 > (using @Bean annotation in the config class)  
-> ℹ note that in this version, we didn't actually wire anything.  
-> that's why [main](src/main/java/com/example/bsx/Main.java) gives us 'null' as "Person's parrot".
+
+**Wiring beans by direct method call between the beans**
+
+> ℹ note that in this version:  
+> we used parrot() bean to wire into person() bean.  
+> that's why [main](src/main/java/com/example/bsx/Main.java) gives us 'Koko' as "Person's parrot".
 
 
 
