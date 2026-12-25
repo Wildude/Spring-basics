@@ -23,7 +23,7 @@ public class Main {
         Comment comment = new Comment();
         comment.setAuthor("Laurentiu");
         comment.setText("Demo comment");
-        String value = commentService.deleteComment(comment);
+        String value = commentService.publishComment(comment);
         logger.info(value);
         context.close();
     }
