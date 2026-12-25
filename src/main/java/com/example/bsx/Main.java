@@ -16,16 +16,12 @@ public class Main {
     public static void main(String[] args){
         // create the spring context
         var context = new AnnotationConfigApplicationContext(ProjectConfig.class);
-
         var CommentService = context.getBean(CommentService.class);
         Comment comment = new Comment();
         comment.setAuthor("Laurentiu");
         comment.setText("Demo comment");
-
-        var AnotherService = context.getBean(AnotherService.class);
-
         CommentService.publishComment(comment);
-        AnotherService.sendComment(comment);
+        CommentService.sendComment(comment);
         context.close();
     }
 }
