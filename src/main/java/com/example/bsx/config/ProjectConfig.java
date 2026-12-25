@@ -22,6 +22,8 @@ public class ProjectConfig {
     Person person() {
         Person p = new Person();
         p.setName("Ella");
+        // wiring by direct method call
+        p.setParrot(parrot());
         return p;
     }
 }
