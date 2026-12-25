@@ -1,18 +1,21 @@
 package com.example.bsx.config;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.ComponentScan;
+//import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 //import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.Primary;
 
 import com.example.bsx.model.Parrot;
 import com.example.bsx.model.Person;
 
 
 @Configuration 
-@ComponentScan (basePackages = "com.example.bsx.model")
+//@ComponentScan (basePackages = "com.example.bsx.model")
 public class ProjectConfig {
     @Bean
+    @Primary 
     public Parrot parrot1() {
         Parrot p = new Parrot();
         p.setName("Koko");
@@ -24,5 +27,22 @@ public class ProjectConfig {
         p.setName("Miki");
         return p;
     }
-    
+    @Bean 
+    public Person person(
+        @Qualifier ("parrot2") Parrot parrot
+    ) {
+        Person p = new Person();
+        p.setName("Ella");
+        p.setParrot(parrot);
+        return p;
+    }
+    @Bean 
+    public Person person2(
+        Parrot parrot
+    ) {
+        Person p = new Person();
+        p.setName("Ross");
+        p.setParrot(parrot);
+        return p;
+    }
 }
