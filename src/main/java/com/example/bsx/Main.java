@@ -14,12 +14,16 @@ public class Main {
         // creates an instance of spring context
         var context = new AnnotationConfigApplicationContext(ProjectConfig.class);
         
-        Person person = context.getBean(Person.class);
+        Person person1 = context.getBean("person", Person.class);
 
-        System.out.println(" Person's name: " + person.getName());
+        Person person2 = context.getBean("person2", Person.class);
 
-        System.out.println(" Person's parrot: " + person.getParrot());
+        System.out.println(" Person1's name: " + person1.getName());
+        System.out.println(" Person1's parrot: " + person1.getParrot());
         
+        System.out.println(" Person2's name: " + person2.getName());
+        System.out.println(" Person2's parrot: " + person2.getParrot());
+
         context.close();
     }
 }
