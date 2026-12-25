@@ -4,17 +4,20 @@
 
 **aspects** are a way in which spring intercepts method calls and possibly alters their execution.
 
-**6.2.4 Other advice annotations**  
-`@Around` - most flexibility (before, after and instead of)  
-the rest calls aspect:
-`@Before` - before pointcut.  
-`@After` - after pointcut.  
-(whether successful or exception thrown)  
-`@AfterReturning` - only after successful return of pointcut.  
-(provides the return value as parameter to aspect method)  
-`@AfterThrowing` - only after exception thrown by pointcut.  
-(provides exception instance as a parameter to aspect method)
+**6.3 The aspect execution chain**  
+Aspect executions are **sequential**, however spring doesn't guarantee execution order.  
+for custom execution order, use: `@Order`  
+with ordinal number as parameter.  
+(the lesser, the earlier)
+(if equal, any/random)
 
-> the [aspect class](src/main/java/com/example/bsx/aspect/LoggingAspect.java),`LoggingAspect`'s `log()` method uses a different advice.  
-> the `@ToLog` custom annotation is defined in a [class](src/main/java/com/example/bsx/annotation/ToLog.java) in the `annotation` package.  
-> the `@AfterReturning` advice on `@ToLog` custom annotation.  
+see [CommentService](src/main/java/com/example/bsx/service/CommentService.java) and [main](src/main/java/com/example/bsx/Main.java) classes.  
+
+> ℹ note that, for this version:   
+> the aspect classes are:  
+> [logging aspect class](src/main/java/com/example/bsx/aspect/LoggingAspect.java),`LoggingAspect` with `log()` aspect method.  
+> [security aspect class](src/main/java/com/example/bsx/aspect/SecurityAspect.java),`SecurityAspect` with `secure()` aspect method.  
+> both use `@ToLog` custom annotation on their advices.  
+> no custom execution order provided, thus order is random.  
+> [CommentService](src/main/java/com/example/bsx/service/CommentService.java) class is changed to make `publishComment()` the pointcut.   
+> [main](src/main/java/com/example/bsx/Main.java) class is changed as well.  
