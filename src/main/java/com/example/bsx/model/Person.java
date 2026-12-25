@@ -8,14 +8,8 @@ public class Person {
 
     private String name = "Ella";
 
-    private final Parrot parrot;
+    private Parrot parrot;
 
-    // constructor auto-wiring
-    
-    // this is the default
-    // which is why you see 
-    // warnings that say "unnecessary ..."
-    @Autowired 
     public Person(Parrot parrot){
         this.parrot = parrot;
     }
@@ -27,9 +21,10 @@ public class Person {
     public String getName() {
         return this.name;
     }
-    
+
+    @Autowired 
     public void setParrot(Parrot parrot) {
-        //this.parrot = parrot;
+        this.parrot = parrot;
     }
 
     public Parrot getParrot() {
