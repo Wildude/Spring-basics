@@ -18,12 +18,15 @@ auto-wiring).
 > both classes are added as a bean to the context  
 > (using @Bean annotation in the config class)  
 
-**Wiring beans by direct method call between the beans**
+**Wiring beans by @Bean annotated method parameters**
 
 > ℹ note that in this version:  
-> we used parrot() bean to wire into person() bean.  
-> that's why [main](src/main/java/com/example/bsx/Main.java) gives us 'Koko' as "Person's parrot".
+> we used introduced a parameter to `person()` bean.  
+> this parameter is `Parrot parrot`  
+> spring will inject `parrot()` bean into this parameter.
+> that's why [main](src/main/java/com/example/bsx/Main.java) gives us 'Koko' as "Person's parrot".  
 
+> this approach is somewhat flexible as you don't need the beans to be @Bean or stereotype annotated.
 
 
 
