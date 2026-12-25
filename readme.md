@@ -16,3 +16,13 @@ the bean declaring the intercepted method is called **target object**
 such beans references aren't directly given to from the context, instead a **proxy object** that calls the aspect is given (works same with .getBean() or DI).  
 this approach is called **weaving**.  
 the proxy object manages each call to the pointcut and applies the aspect.
+
+**6.2 Implementing aspects with Spring AOP**  
+Scenario: suppose an app has many use cases in it's service classes, and you are required to store the time-started and ended for each use case execution.  
+i.e logging such events.  
+you should use aspects to decouple actual business logic (use case execution), from logging.  
+**6.2.1 Implementing a simple aspect**  
+use a logging framework like `Log4j`, `Logback` or `Java logging API`.  
+in this case, we used `Java logging API` (JDK).  
+see [CommentService](src/main/java/com/example/bsx/service/CommentService.java) and [main](src/main/java/com/example/bsx/Main.java) classes.  
+see that right now no aspects are used.
