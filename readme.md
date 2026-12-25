@@ -13,11 +13,7 @@
 
 > ℹ in this version you added 3 beans of the same type:  
 > parrot1, miki and parrot3  
-> ! note that:  
-> the bean returned by parrot2 is named miki  
-> unlike the rest which are named after the methods.  
-> this is because `@Bean("miki")` overrides the default bean name.   
-> other ways to explicitly define bean names:  
-> `@Bean(name = <>)` and `@Bean(value = <>)`
-> using parrot2 will cause an exception  
-> also will attempting to get a bean without the name
+> ! note that: this time:  
+> attempting to get a bean without the name doesn't cause an exception.  
+> Instead it returns the bean parrot1.  
+> (since it's annotated as `@Primary`)
