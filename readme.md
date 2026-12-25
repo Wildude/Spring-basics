@@ -11,3 +11,5 @@
 3. in the [config class](src/main/java/com/example/bsx/config/ProjectConfig.java) annotate `@Bean` to a method that will return the above java object
 4. in a [main class](src/main/java/com/example/bsx/Main.java), refer to the [config class](src/main/java/com/example/bsx/config/ProjectConfig.java) when you create the spring context variable.
 
+> ℹ in this version you added 3 beans of type:  
+> Parrot, String and Integer
