@@ -54,18 +54,17 @@ fail with an exception, complaining that the context contains more beans of
 the same type and Spring doesn’t know which one to choose.
 
 > ℹ note that, in this version:  
-> we still have the first case.  
-> i.e same named (as one of the beans) parameter used.
+> we have the second case.  
+> i.e used both `@Primary` and `@Qualifier`
 
-> except this time:
+> we have the [config](src/main/java/com/example/bsx/config/ProjectConfig.java) class defining two beans for both [`Parrot`](src/main/java/com/example/bsx/model/Parrot.java) and [`Person`](src/main/java/com/example/bsx/model/Person.java) classes beans as `@Bean`.  
+> `Parrot` 'Koko' is the default bean.  
+> `person` bean is injected with `Parrot` 'Miki'  
+> `person2` bean is injected with default `Parrot`.  
 
-> we have the [config](src/main/java/com/example/bsx/config/ProjectConfig.java) class define only the `Parrot` beans as `@Bean`.  
-> `Person` bean is stereotypically annotated (`@Component`).   
-> also note that `Person`'s constructor parameter has the same name as `parrot2`, which is the bean name for 'miki'.   
+> this is most reliable as it's:  
+✅ more readable (explicit).  
 
-> however this is not very reliable as it's:  
-❌ less readable (less obvious).  
-❌ easily refactorable and thus can be buggy if not addressed.  
 > although it allows:   
-✅ writing less code
+❌ boiler-plate code
 
