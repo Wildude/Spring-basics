@@ -29,13 +29,13 @@ public class CommentService {
         this.commentNotificationProxy = commentNotificationProxy;
     }
     // pointcut for AOP
+    @ToLog 
     public String publishComment(Comment comment){
         logger.info("Publishing comment: " + comment.getText());
         commentRepository.storeComment(comment);
         commentNotificationProxy.sendComment(comment);
         return "SUCCESS";
     }
-    @ToLog 
     public String deleteComment(Comment comment){
         logger.info("Deleting comment: " + comment.getText());
         return "SUCCESS";
