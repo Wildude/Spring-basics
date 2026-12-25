@@ -24,10 +24,5 @@ BeanDefinitionCustomizer... customizers);
 
 > ℹ in this version you only added a bean of type Parrot:  
 > ! note that: this time:  
-> since you are programmatically adding beans  
-> you use registerBean() to add any bean, any way  
->-- 'beanName' is the name of the bean, `parrot1`.  
->-- 'beanClass' is the type of the bean, `Parrot.Class`.  
->-- 'supplier' is a function interface that returns the bean type, `parrotSupplier` which returns `x`.  
->-- 'customizers' are varargs and they are used to define some property of the bean. ex: primary bean.
+> 'customizers' are used and they are used to define the property of the bean as primary/deafult bean.
 
