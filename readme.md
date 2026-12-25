@@ -30,14 +30,25 @@ and proofs of concept
 that you’ll use most often in real-world scenarios
 - Injecting the value through the setter, which you’ll rarely use in production-ready code
 
-**3.2.3 Using @Autowired to inject the values through setters**  
-rarely used in production code.
+**3.4 Choosing from multiple beans in the Spring Context**  
 
-> ℹ note that, in this version:  
-> [`Person`](src/main/java/com/example/bsx/model/Person.java) class has `setParrot()` annotated with `@Autowired`.  
-> running [main](src/main/java/com/example/bsx/Main.java) still shows "Koko"
+When Spring needs to inject a value into a
+parameter or class field but has multiple beans of the same type to choose from. 
 
-> this approach is rarely used because:  
-❌ can't have final fields  
-❌ hard to read
-❌ untestable
+Depending on your implementation, you have the following cases:
+1. The identifier of the parameter matches the name of one of the beans from the
+context (which, remember, is the same as the name of the method annotated
+with @Bean that returns its value).  
+In this case, Spring will choose the bean for
+which the name is the same as the parameter.
+2. The identifier of the parameter doesn’t match any of the bean names from the
+context. Then you have the following options:  
+
+-- mark one of the beans as `@Primary`. In this case, Spring will select the primary bean
+for injection.  
+
+-- You can explicitly select a specific bean using the `@Qualifier` annotation. 
+
+-- If none of the beans is primary and you don’t use `@Qualifier`, the app will
+fail with an exception, complaining that the context contains more beans of
+the same type and Spring doesn’t know which one to choose.
