@@ -17,6 +17,8 @@ annotate it with
 
 > ℹ in this version you only added a bean of type Parrot:  
 > ! note that: this time:  
-> there's no explicit way to construct the bean.
-> that's why running [main](src/main/java/com/example/bsx/Main.java) shows parrot name as 'null'  
-> (since there's no default constructor defined in Parrot class as well)
+> running [main](src/main/java/com/example/bsx/Main.java) shows parrot name as 'lori'  
+> (since there's we used `@PostConstruct` method defined in Parrot class)  
+> remember that `@PostConstruct` is part of Java EE  
+> it's used to instruct on what to do after construction of a class instance.  
+> (analogous to `@PreDestroy`)
