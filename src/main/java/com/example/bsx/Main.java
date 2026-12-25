@@ -10,8 +10,15 @@ public class Main {
     public static void main(String[] args){
         // creates an instance of spring context
         var context = new AnnotationConfigApplicationContext(ProjectConfig.class);
+
         Parrot p = context.getBean(Parrot.class);
-        System.out.println("Parrot bean is " + p.getName());
+        String s = context.getBean(String.class);
+        Integer i = context.getBean(Integer.class);
+
+        System.out.println(" Parrot bean is " + p.getName());
+        System.out.println(" String bean is " + s);
+        System.out.println(" Integer bean is " + i);
+
         context.close();
     }
 }
