@@ -28,9 +28,10 @@ public class CommentService {
         this.commentNotificationProxy = commentNotificationProxy;
     }
     // pointcut for AOP
-    public void publishComment(Comment comment){
-        logger.info("Publishing comment" + comment.getText());
+    public String publishComment(Comment comment){
+        logger.info("Publishing comment: " + comment.getText());
         commentRepository.storeComment(comment);
         commentNotificationProxy.sendComment(comment);
+        return "SUCCESS";
     }
 }
