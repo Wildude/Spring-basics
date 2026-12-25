@@ -16,15 +16,15 @@ import com.example.bsx.model.Comment;
 public class LoggingAspect {
     private Logger logger = Logger.getLogger(LoggingAspect.class.getName());
 
-    // this version of log will affect 
-    // parameters and return value of pointcut
+    // this version of log will intercept
+    // a custom annotated method
 
     // advice annotation
     // the expression language is called
     // "aspectj pointcut language"
 
     //
-    @Around ("execution(* com.example.bsx.service.*.*(..))")
+    @Around ("@annotation(com.example.bsx.annotation.ToLog)")
     public Object log(
     // `ProceedingJoinPoint` represents
     //  the intercepted method
@@ -34,17 +34,12 @@ public class LoggingAspect {
         logger.info("Method " + methodName + 
         " with parameters " + Arrays.asList(arguments) +
         " will execute");
-        Comment newComment = new Comment();
-        newComment.setText("new Text!");
-        Object[] newArguments = {newComment};
         // ( this throws an exception )
         // ( which should be handled )
         // tells to delegate to the actual method
-        // parameters affected
-        Object retvalue = joinPoint.proceed(newArguments); 
+        Object retvalue = joinPoint.proceed(); 
         logger.info("Method executed and returned " + retvalue);
-        // return value affected.
-        return "Failed";
+        return retvalue;
     }
 
 }
