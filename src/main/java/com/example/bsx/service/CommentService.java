@@ -3,6 +3,8 @@ package com.example.bsx.service;
 import com.example.bsx.proxy.CommentNotificationProxy;
 import com.example.bsx.repository.CommentRepository;
 
+import java.util.logging.Logger;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.ApplicationContext;
@@ -13,9 +15,8 @@ import com.example.bsx.model.CommentProcessor;
 
 @Service  
 public class CommentService {
-    // the correct way to use prototype scoped beans
-    @Autowired 
-    private ApplicationContext context;
+    // Java logging API logger
+    private Logger logger = Logger.getLogger(CommentService.class.getName());
     private final CommentRepository commentRepository;
     private final CommentNotificationProxy commentNotificationProxy;
 
@@ -26,15 +27,10 @@ public class CommentService {
         this.commentRepository = commentRepository;
         this.commentNotificationProxy = commentNotificationProxy;
     }
+    // pointcut for AOP
     public void publishComment(Comment comment){
+        logger.info("Publishing comment" + comment.getText());
         commentRepository.storeComment(comment);
         commentNotificationProxy.sendComment(comment);
-    }
-    public void sendComment(Comment comment) {
-        CommentProcessor commentProcessor = context.getBean(CommentProcessor.class);
-        commentProcessor.setComment(comment);
-        commentProcessor.processComment(comment);
-        commentProcessor.validateComment(comment);
-        comment = commentProcessor.getComment();
     }
 }
