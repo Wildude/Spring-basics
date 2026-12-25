@@ -7,8 +7,18 @@ import org.springframework.stereotype.Component;
 public class Person {
 
     private String name = "Ella";
+
+    private final Parrot parrot;
+
+    // constructor auto-wiring
+    
+    // this is the default
+    // which is why you see 
+    // warnings that say "unnecessary ..."
     @Autowired 
-    private Parrot parrot;
+    public Person(Parrot parrot){
+        this.parrot = parrot;
+    }
 
     public void setName(String name){
         this.name = name;
@@ -19,7 +29,7 @@ public class Person {
     }
     
     public void setParrot(Parrot parrot) {
-        this.parrot = parrot;
+        //this.parrot = parrot;
     }
 
     public Parrot getParrot() {
