@@ -9,17 +9,21 @@ import com.example.bsx.model.Parrot;
 @Configuration 
 public class ProjectConfig {
     @Bean 
-    Parrot parrot() {
+    Parrot parrot1() {
         Parrot peter = new Parrot();
         peter.setName("Peter");
         return peter;
     }    
-    @Bean 
-    String hello(){
-        return "Hello";
+    @Bean ("miki")
+    Parrot parrot2(){
+        Parrot p = new Parrot();
+        p.setName("Miki");
+        return p;
     }
     @Bean 
-    Integer ten() {
-        return 10;
+    Parrot parrot3(){
+        Parrot p = new Parrot();
+        p.setName("Kiki");
+        return p;
     }
 }
