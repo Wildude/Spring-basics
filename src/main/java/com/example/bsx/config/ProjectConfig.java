@@ -13,17 +13,18 @@ import com.example.bsx.model.Person;
 //@ComponentScan (basePackages = "com.example.bsx.model")
 public class ProjectConfig {
     @Bean 
-    Parrot parrot() {
+    public Parrot parrot() {
         Parrot p = new Parrot();
         p.setName("Koko");
         return p;
     }
     @Bean 
-    Person person() {
+    public Person person(Parrot parrot) {
         Person p = new Person();
         p.setName("Ella");
-        // wiring by direct method call
-        p.setParrot(parrot());
+        // wiring by bean annotated -
+        // method parameters
+        p.setParrot(parrot);
         return p;
     }
 }
