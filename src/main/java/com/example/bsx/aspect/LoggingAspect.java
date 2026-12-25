@@ -1,19 +1,22 @@
 package com.example.bsx.aspect;
 
-import java.util.Arrays;
+//import java.util.Arrays;
 import java.util.logging.Logger;
 
 import org.aspectj.lang.ProceedingJoinPoint;
-import org.aspectj.lang.annotation.AfterReturning;
+//import org.aspectj.lang.ProceedingJoinPoint;
+//import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-import com.example.bsx.model.Comment;
+//import com.example.bsx.model.Comment;
 
 // aspect class
 @Component 
 @Aspect 
+@Order (1)
 public class LoggingAspect {
     private Logger logger = Logger.getLogger(LoggingAspect.class.getName());
 
@@ -25,11 +28,8 @@ public class LoggingAspect {
     // "aspectj pointcut language"
 
     //
-    @AfterReturning  (
-        value = "@annotation(com.example.bsx.annotation.ToLog)", 
-        returning = "returnedValue"
-    )
-    public void log(
+    @Around  ("@annotation(com.example.bsx.annotation.ToLog)")
+    public Object log(
     // note that there's no 
     // `ProceedingJoinPoint` because
     // we already know when to call the pointcut
@@ -39,8 +39,11 @@ public class LoggingAspect {
     // `returning` parameter of the advice
     // which gives the value returned
     // (and is optional)
-    Object returnedValue) {
-        logger.info("Method executed and returned " + returnedValue);
+    ProceedingJoinPoint joinPoint) throws Throwable{
+        logger.info("Logging Aspect: calling intercepted method");
+        Object returnedValue = joinPoint.proceed();
+        logger.info("Logging Aspect: Method executed and returned " + returnedValue);
+        return returnedValue;
     }
 
 }
