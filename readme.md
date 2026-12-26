@@ -19,14 +19,16 @@ sends data through request path itself
 only for small data  
 should be used for mandatory data
 
-**8.1.2 Using request parameters**  
-when data to be sent is not large (<= 2000 characters)  
-and for optional data  
-like searching and filtering use-cases
-> ℹ note that, this time:  
-> we used a `(defaultValue)` parameter on both `@RequestParam`s (see [HelloController](src/main/java/com/example/bsx/controller/HelloController.java)).  
+**8.1.3 Using path variables**   
+instead of using request parameters, you can directly set variable values in the path:  
+i.e 'URI'/home/blue  
+might make website easier to find for a search engine  
+but gets harder to read for more than one value provided as path variable  
+used best for mandatory values  
+
+> use '{param}' i.e `@RequestMapping("/path/{param})` and `@PathVariable` on the parameter.  
+> 'param' is any parameter name like 'color' or 'name'  
+> (see [HelloController](src/main/java/com/example/bsx/controller/HelloController.java))
 > now you can look up:   
-> "localhost:8080/home"  
-> remember that before you have to specify the request parameters on the request query expression.  
-> i.e "<URI>?color=<?>&name=<?>" (⚠ "?" is a placeholder).  
-> not providing these (only searching "/home") will bring "400 bad request" error as no controller is prepared for that path, if `(defaultValue)` is not used.
+> "localhost:8080/home/blue"  (or any color value)
+
