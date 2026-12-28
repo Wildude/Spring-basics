@@ -1,132 +1,178 @@
-# Spring Basics learning
-# P2: Implementation  
+# Spring Basics Learning
+**Book used**: Spring Start Here - Learn what you need and learn it well -- Laurentiu Spilca   
+©2021 by Manning Publications Co. All rights reserved.
 
-## U15: Testing your Spring app
-**15.2 Implementing tests in Spring apps**  
-You often encounter two testing techniques for Spring apps in real-world projects:
-- _Unit tests to validate a method’s logic_.  
-The unit tests are short, fast to execute, and focus on only one flow.   
-These tests are a way to focus on validating a small piece of logic by eliminating all the dependencies.
+![Spring-start-here](Spring-start-here.png)
 
-- _Spring integration tests to validate a method’s logic and its integration with specific capabilities the framework provides_.  
-These tests help you make sure your app’s capabilities still work when you upgrade dependencies.
 
-**15.2.2 Implementing integration tests**  
-__Integration tests__ focus on how two or more components __interact__.  
+## Spring start here
 
-> Writing integration tests helps us mitigate problems that could happen when components work correctly independently but don’t communicate correctly.
+<details open>
+<summary><strong>Part 1: Fundamentals</strong></summary>
 
-> We have a few possibilities:
+> <details>
+> <summary><strong>Chapter 1: Spring in the real world</strong></summary>
+>
+> > * [1.1 Why should we use frameworks?]() 
+> > * [1.2 The Spring ecosystem]()
+> > * [1.3 Spring in real-world scenarios]()
+> > * [1.4 When not to use frameworks]()
+> > * [1.5 What will you learn in this book]()
+> </details>
 
-- Integration between two (or more) __objects of your app__.   
-This helps identify problems in how they collaborate if you change one of them.
+> <details>
+> <summary><strong>Chapter 2: The Spring context: Defining beans</strong></summary>
+>
+> > * [2.1 Creating a Maven project]() 
+> > * [2.2 Adding new beans to the Spring context]()
+> >     * [2.2.1 Using the @Bean annotation to add beans into the Spring context](https://github.com/Wildude/Spring-basics/tree/P1-U2.1)
+> >     * [2.2.2 Using stereotype annotations to add beans to the Spring context](https://github.com/Wildude/Spring-basics/tree/P1-U2.2.2)
+> >     * [2.2.3 Programmatically adding beans to the Spring context](https://github.com/Wildude/Spring-basics/tree/P1-U2.2.3)
+> </details>
 
-- Integration of an __object of your app__ with some capability the __framework__ enhances it with.  
-This helps identify issues that can occur when you upgrade the framework to a new version.  
-The integration test helps you immediately identify if something changed in the framework and the capability the object relies on doesn’t work the same way.
+> <details>
+> <summary><strong>Chapter 3: The Spring context: Wiring beans</strong></summary>
+>
+> > * [3.1 Implementing relationships among beans defined in the configuration file](https://github.com/Wildude/Spring-basics/tree/P1-U3.1) 
+> >     * [3.1.1 Wiring the beans using a direct method call between the @Bean methods](https://github.com/Wildude/Spring-basics/tree/P1-U3.1.1)
+> >     * [3.1.2 Wiring the beans using the @Bean annotated method's parameter](https://github.com/Wildude/Spring-basics/tree/P1-U3.1.2)
+> > * [3.2 Using the @Autowired annotation to inject beans](https://github.com/Wildude/Spring-basics/tree/)
+> >     * [3.2.1 Using @Autowired to inject the values through the class fields](https://github.com/Wildude/Spring-basics/tree/P1-U3.2.1)
+> >     * [3.2.2 Using @Autowired to inject the values through the constructor](https://github.com/Wildude/Spring-basics/tree/P1-U3.2.2)
+> >     * [3.2.3 Using dependency injection through the setter](https://github.com/Wildude/Spring-basics/tree/P1-U3.2.3)
+> > * [3.3 Dealing with circular dependencies]()
+> > * [3.4 Choosing from multiple beans in the Spring context](https://github.com/Wildude/Spring-basics/tree/P1-U3.4)
+> </details>
 
-- Integration of the app with its __persistence layer__ (the database).  
-Testing how the repository works with the database ensures you quickly identify problems that might occur when upgrading or changing a dependency that helps your app work with persisted data (such as the JDBC driver).
+> <details>
+> <summary><strong>Chapter 4: The Spring context: Using abstractions</strong></summary>
+>
+> > * [4.1 Using interfaces to define contracts](https://github.com/Wildude/Spring-basics/tree/P1-U4) 
+> >     * [4.1.1 Using interfaces for decoupling implementations](https://github.com/Wildude/Spring-basics/tree/P1-U4)
+> >     * [4.1.2 The requirement of the scenario](https://github.com/Wildude/Spring-basics/tree/P1-U4)
+> >     * [4.1.3 Implementing the requirement without using a framework](https://github.com/Wildude/Spring-basics/tree/P1-U4.1.3)
+> > * [4.2 Using dependency injection with abstractions](https://github.com/Wildude/Spring-basics/tree/P1-U4.2)
+> >     * [4.2.1 Deciding which objects should be part of the Spring context]()
+> >     * [4.2.2 Choosing what to auto-wire from multiple implementations of an abstraction](https://github.com/Wildude/Spring-basics/tree/P1-U4.2.2)
+> > * [4.3 Focusing on object responsibilities with stereotype annotations](https://github.com/Wildude/Spring-basics/tree/P1-U4.3)
+> </details>
 
-You still follow the same steps of assumptions, execution and validation. Except this time, you don't necessarily mock all dependencies, you allow some to be real to test their communication with the tested method.
+> <details>
+> <summary><strong>Chapter 5: The Spring context: Bean scopes and life cycle</strong></summary>
+>
+> > * [5.1 Using the singleton bean scope](https://github.com/Wildude/Spring-basics/tree/P1-U5) 
+> >     * [5.1.1 How singleton beans work](https://github.com/Wildude/Spring-basics/tree/P1-U5)
+> >     * [5.1.2 Singleton beans in real-world scenarios](https://github.com/Wildude/Spring-basics/tree/P1-U5)
+> >     * [5.1.3 Using eager and lazy instantiation](https://github.com/Wildude/Spring-basics/tree/P1-U5)
+> > * [5.2 Using the prototype bean scope](https://github.com/Wildude/Spring-basics/tree/P1-U5)
+> >     * [5.2.1 How prototype beans work](https://github.com/Wildude/Spring-basics/tree/P1-U5)
+> >     * [5.2.2 Prototype beans in real-world scenarios](https://github.com/Wildude/Spring-basics/tree/P1-U5)
+> </details>
 
-> __NOTE__: If you decide __not to mock__ the __repository__ in an integration test, you should use an in-memory database such as __H2 instead of the real database__.  
-> This will help you keep your tests independent of the infrastructure that runs the app.   
-> Using the real database could cause latencies in test executions and even make tests fail in case of infrastructure or networking problems.   
-> Since you test the application and not the infrastructure, you should avoid all this trouble by using a mock in-memory database.
+> <details>
+> <summary><strong>Chapter 6: Using aspects with Spring AOP </strong></summary>
+>
+> > * [6.1 How aspects work in Spring](https://github.com/Wildude/Spring-basics/tree/P1-U6) 
+> > * [6.2 Implementing aspects with Spring AOP](https://github.com/Wildude/Spring-basics/tree/P1-U6.2.1)
+> >     * [6.2.1 Implementing a simple aspect](https://github.com/Wildude/Spring-basics/tree/P1-U6.2.1_1)
+> >     * [6.2.2 Altering the intercepted method's parameters and the returned value](https://github.com/Wildude/Spring-basics/tree/P1-U6.2.2_1)
+> >     * [6.2.3 Intercepting annotated methods](https://github.com/Wildude/Spring-basics/tree/P1-U6.2.3)
+> >     * [6.2.4 Other advice annotations you can use](https://github.com/Wildude/Spring-basics/tree/P1-U6.2.4)
+> > * [6.3 The aspect execution chain](https://github.com/Wildude/Spring-basics/tree/P1-U6.3_1)
+> </details>
 
-With a Spring app, you’ll generally use integration tests to verify that your app’s behavior correctly interacts with the capabilities Spring provides. 
+</details>
 
-> We name such a test a “__Spring integration test__.”  
-> Unlike a unit test, an integration test enables Spring to create the beans and configure the context (just as it does when running the app).
 
-> steps:
 
-1. Use `@SpringBootTest` to mark the [test class](src/test/java/com/example/bsx/integration/TransferServiceSpringIntegrationTests.java) as a Spring integration test class.
+<details open>
+<summary><strong>Part 2: Implementation</strong></summary>
 
-```java
-@SpringBootTest
-class TransferServiceSpringIntegrationTests {
-    // fields and methods
-}
-```
+> <details>
+> <summary><strong>Chapter 7: Understanding Spring Boot and Spring MVC</strong></summary>
+>
+> > * [7.1 What is a web app?](https://github.com/Wildude/Spring-basics/tree/P2-U7) 
+> >     * [7.1.1 A general overview of a web app](https://github.com/Wildude/Spring-basics/tree/P2-U7)
+> >     * [7.1.2 Different fashions of implementing a web app with Spring](https://github.com/Wildude/Spring-basics/tree/P2-U7)
+> >     * [7.1.3 Using a servlet container in web app development](https://github.com/Wildude/Spring-basics/tree/P2-U7)
+> > * [7.2 The magic of Spring Boot]()
+> >     * [7.2.1 Using a project initialization service to create a Spring Boot project]()
+> >     * [7.2.2 Using dependency starters to simplify the dependency management]()
+> >     * [7.2.3 Using autoconfiguration by convention based on dependencies]()
+> > * [7.3 Implementing a web app with Spring MVC](https://github.com/Wildude/Spring-basics/tree/P2-U7.3)
+> </details>
 
-2. Use `@MockBean` on the mock objects we expect spring to create and add to the context.  
-> __NOTE__: `@MockBean` is a Spring Boot annotation. If you have a plain Spring app you won’t be able to use `@MockBean`. However, you can still use the same approach by using `@ExtendWith(SpringExtension.class)` on the [test](src/test/java/com/example/bsx/integration/TransferServiceSpringIntegrationTests.java) class (beyond the scope of discussion).
+> <details>
+> <summary><strong>Chapter 8: Implementing web apps with Spring Boot and Spring MVC</strong></summary>
+>
+> > * [8.1 Implementing web apps with a dynamic view](https://github.com/Wildude/Spring-basics/tree/P2-U8.1) 
+> >     * [8.1.1 Getting data on the HTTP request](https://github.com/Wildude/Spring-basics/tree/P2-U8.1.1)
+> >     * [8.1.2 Using request parameters to send data from client to server](https://github.com/Wildude/Spring-basics/tree/P2-U8.1.2)
+> >     * [8.1.3 Using path variables to send data from client to server](https://github.com/Wildude/Spring-basics/tree/P2-U8.1.3)
+> > * [8.2 Using the GET and POST HTTP methods](https://github.com/Wildude/Spring-basics/tree/P2-U8.2_1)
+> </details>
 
-```java
-@MockBean // field
-private AccountRepository accountRepository;
-```
+> <details>
+> <summary><strong>Chapter 9: Using the Spring web scopes</strong></summary>
+>
+> > * [9.1 Using the request scope in a Spring web app](https://github.com/Wildude/Spring-basics/tree/P2-U9.1_1) 
+> > * [9.2 Using the session scope in a Spring web app](https://github.com/Wildude/Spring-basics/tree/P2-U9.2)
+> > * [9.3 Using the application scope in a Spring web app](https://github.com/Wildude/Spring-basics/tree/P2-U9.3_1)
+> </details>
 
-3. Use `@Autowired` to inject the `@MockBean`s into the tested object.
+> <details>
+> <summary><strong>Chapter 10: Implementing REST services</strong></summary>
+>
+> > * [10.1 Using REST services to exchange data between apps](https://github.com/Wildude/Spring-basics/tree/P2-U10) 
+> > * [10.2 Implementing a REST endpoint](https://github.com/Wildude/Spring-basics/tree/P2-U10.2)
+> > * [10.3 Managing the HTTP response](https://github.com/Wildude/Spring-basics/tree/P2-U10.3)
+> >     * [10.3.1 Sending objects as a response body](https://github.com/Wildude/Spring-basics/tree/P2-U10.3.1)
+> >     * [10.3.2 Setting the response status and headers](https://github.com/Wildude/Spring-basics/tree/P2-U10.3.2)
+> >     * [10.3.3 Managing exceptions at the endpoint level](https://github.com/Wildude/Spring-basics/tree/P2-U10.3.3_1)
+> > * [10.4 Using a request body to get data from the client](https://github.com/Wildude/Spring-basics/tree/P2-U10.4)
+> </details>
 
-```java
-@Autowired // field
-private TransferService transferService;
-```
+> <details>
+> <summary><strong>Chapter 11: Consuming REST endpoints</strong></summary>
+>
+> > * [11.1 Calling REST endpoints using Spring Cloud OpenFeign](https://github.com/Wildude/Spring-basics/tree/P2-U11.1) 
+> > * [11.2 Calling REST endpoints using RestTemplate](https://github.com/Wildude/Spring-basics/tree/P2-U11.2)
+> > * [11.3 Calling REST endpoints using WebClient](https://github.com/Wildude/Spring-basics/tree/P2-U11.3)
+> </details>
 
-4. Use the steps for testing to define the test method
+> <details>
+> <summary><strong>Chapter 12: Using data sources in Spring apps</strong></summary>
+>
+> > * [12.1 What a data source is](https://github.com/Wildude/Spring-basics/tree/P2-U12) 
+> > * [12.2 Using JdbcTemplate to work with persisted data](https://github.com/Wildude/Spring-basics/tree/P2-U12.2)
+> > * [12.3 Customizing the configuration of the data source](https://github.com/Wildude/Spring-basics/tree/P2-U12.3)
+> >     * [12.3.1 Defining the data source in the application properties file](https://github.com/Wildude/Spring-basics/tree/P2-U12.3.1)
+> >     * [12.3.2 Using a custom DataSource bean](https://github.com/Wildude/Spring-basics/tree/P2-U12.3.2)
+> </details>
 
-```java
-@Test
-@DisplayName
-(
-    "Test integration between " +
-    "TransferService and Spring"
-)
-void transferServiceTransferAmountTest() {
-    // 1. assumption
-    //
-    // sender input
-    Account sender = new Account();
-    sender.setId(1);
-    sender.setAmount(new BigDecimal(1000));
-    // receiver input
-    Account receiver = new Account();
-    receiver.setId(2);
-    receiver.setAmount(new BigDecimal(1000));
-    // mock findById() to return sender
-    when(accountRepository.findById(1L))
-    .thenReturn(Optional.of(sender));
-    // mock findById() to return receiver
-    when(accountRepository.findById(2L))
-    .thenReturn(Optional.of(receiver));
-    // 
-    // 2. execution
-    //
-    transferService
-    .transferMoney(1, 2, new BigDecimal(100));
-    //
-    // 3. validation
-    //
-    // check changeAmount() for sender id
-    verify(accountRepository)
-    .changeAmount(1, new BigDecimal(900));
-    // check changeAmount() for receiver id
-    verify(accountRepository)
-    .changeAmount(2, new BigDecimal(1100));
-    //
-    // test ends
-}
-```
+> <details>
+> <summary><strong>Chapter 13: Using transactions in Spring apps</strong></summary>
+>
+> > * [13.1 Transactions](https://github.com/Wildude/Spring-basics/tree/P2-U13) 
+> > * [13.2 How transactions work in Spring](https://github.com/Wildude/Spring-basics/tree/P2-U13.2)
+> > * [13.3 Using transactions in Spring apps](https://github.com/Wildude/Spring-basics/tree/P2-U13.3_1)
+> </details>
 
-> Our test method is now ready and can be run by your IDE.
+> <details>
+> <summary><strong>Chapter 14: Implementing data persistence with Spring Data</strong></summary>
+>
+> > * [14.1 What Spring Data is](https://github.com/Wildude/Spring-basics/tree/P2-U14) 
+> > * [14.2 How Spring Data works](https://github.com/Wildude/Spring-basics/tree/P2-U14.2)
+> > * [14.3 Using Spring Data JDBC](https://github.com/Wildude/Spring-basics/tree/P2-U14.3)
+> </details>
 
-> __Note__:   
-> replace `@MockBean` (old) with `@MockitoBean`.  
-> The test class is a Spring integration test class, so it requires to run spring.   
-> If it can't find a [main](src/main/java/com/example/bsx/MainWeb.java) method with proper [config](src/main/java/com/example/bsx/config/WebConfig.java) file (to create the tested object or mocks as beans), it will fail.   
-> So annotate the test class with:   
-> `@SpringBootTest (classes = MainWeb.class)`
+> <details>
+> <summary><strong>Chapter 15: Testing your Spring app</strong></summary>
+>
+> > * [15.1 Writing correctly implemented tests](https://github.com/Wildude/Spring-basics/tree/P2-U15.1) 
+> > * [15.2 Implementing tests in Spring apps](https://github.com/Wildude/Spring-basics/tree/P2-U15.2)
+> >     * [15.2.1 Implementing unit tests](https://github.com/Wildude/Spring-basics/tree/P2-U15.2.1_1)
+> >     * [15.2.2 Implementing integration tests](https://github.com/Wildude/Spring-basics/tree/P2-U15.2.2)
+> </details>
 
-> If using vs-code, make sure you installed:  
-> Test Runner for Java extension   
-```
-vscjava.vscode-java-test
-```
-
-> **NOTE**: In a real-world app, a good practice is using `@DisplayName` to describe the test scenario.
-
-see test logic in [TransferServiceSpringIntegrationTests](src/test/java/com/example/bsx/integration/TransferServiceSpringIntegrationTests.java) class.
-
+</details>
